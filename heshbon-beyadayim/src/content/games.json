@@ -1,0 +1,41 @@
+[
+  {
+    "id": "field",
+    "title": "עיצוב המגרש",
+    "icon": "⚽",
+    "description": "בונים מגרש מלבני ומסמנים קווים מקבילים ומאונכים.",
+    "rounds": [
+      { "widget": "rect", "params": { "w": 1, "h": 1 }, "say": "בנה מגרש ברוחב 6 ובגובה 4.", "goal": { "w": 6, "h": 4 } },
+      { "widget": "rect", "params": { "w": 6, "h": 4, "locked": true }, "say": "כמה קיסמים צריך לגדר מסביב למגרש?", "ask": { "kind": "number", "answer": "20" } },
+      { "widget": "rect", "params": { "w": 6, "h": 4, "locked": true, "fill": true }, "say": "כמה מרצפות דשא מכסות את המגרש?", "ask": { "kind": "number", "answer": "24" } },
+      { "widget": "lines", "params": { "angle": 45 }, "say": "סמן את קו האמצע: סובב את הסרגל הכתום כך שיהיה מאונך לקו הצד הכחול.", "goal": { "perpendicular": true } },
+      { "widget": "lines", "params": { "angle": 60 }, "say": "עכשיו סמן קו שער: מקביל לקו הצד.", "goal": { "parallel": true } }
+    ]
+  },
+  {
+    "id": "shop",
+    "title": "החנות",
+    "icon": "🏪",
+    "description": "קונים ומשלמים בדיוק עם מטבעות.",
+    "rounds": [
+      { "widget": "shop", "params": { "products": [{ "name": "עיפרון", "icon": "✏️", "price": 2 }, { "name": "מחק", "icon": "🧽", "price": 1 }, { "name": "מחברת", "icon": "📒", "price": 5 }] }, "say": "קנה 2 עפרונות ומחברת אחת.", "goal": { "c0": 2, "c1": 0, "c2": 1 } },
+      { "widget": "shop", "params": { "products": [{ "name": "עיפרון", "icon": "✏️", "price": 2 }, { "name": "מחק", "icon": "🧽", "price": 1 }, { "name": "מחברת", "icon": "📒", "price": 5 }], "cart": [2, 0, 1] }, "say": "כמה צריך לשלם?", "ask": { "kind": "number", "answer": "9" } },
+      { "widget": "shop", "params": { "products": [{ "name": "עיפרון", "icon": "✏️", "price": 2 }, { "name": "מחק", "icon": "🧽", "price": 1 }, { "name": "מחברת", "icon": "📒", "price": 5 }], "cart": [2, 0, 1] }, "say": "שלם בדיוק 9 שקלים.", "goal": { "paid": 9 } },
+      { "widget": "shop", "params": { "products": [{ "name": "תפוח", "icon": "🍎", "price": 3 }, { "name": "בננה", "icon": "🍌", "price": 2 }] }, "say": "יש לך 10 שקלים. קנה 2 תפוחים ו-2 בננות.", "goal": { "c0": 2, "c1": 2 } },
+      { "widget": "shop", "params": { "products": [{ "name": "תפוח", "icon": "🍎", "price": 3 }, { "name": "בננה", "icon": "🍌", "price": 2 }], "cart": [2, 2] }, "say": "שילמת 10 שקלים. כמה עודף תקבל?", "ask": { "kind": "number", "answer": "0" } }
+    ]
+  },
+  {
+    "id": "splitter",
+    "title": "המפרק",
+    "icon": "🔨",
+    "description": "מפרקים תרגילי כפל קשים לשני תרגילים קלים.",
+    "rounds": [
+      { "widget": "grid", "params": { "rows": 6, "cols": 7 }, "say": "6×7: חתוך אחרי 5 עמודות.", "goal": { "cut": 5 } },
+      { "widget": "grid", "params": { "rows": 6, "cols": 7, "cut": 5 }, "say": "6×5 + 6×2 = ?", "ask": { "kind": "number", "answer": "42" } },
+      { "widget": "grid", "params": { "rows": 8, "cols": 6 }, "say": "8×6: חתוך אחרי 5 עמודות.", "goal": { "cut": 5 } },
+      { "widget": "grid", "params": { "rows": 8, "cols": 6, "cut": 5 }, "say": "8×5 + 8×1 = ?", "ask": { "kind": "number", "answer": "48" } },
+      { "widget": "grid", "params": { "rows": 4, "cols": 9, "cut": 5 }, "say": "4×9 = 4×5 + 4×4 = ?", "ask": { "kind": "number", "answer": "36" } }
+    ]
+  }
+]
