@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>אור – מדיטציה וספריית יוטיוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and tender
+   IDEA sunrise over a quiet sea: "אור" is the light that rises as you breathe
+   PICTURE a horizon with a sun that also serves as the breathing guide in practice
+   COLOUR white / deep sea ink, dawn gold accent, coral support; night = deep sea ground
+   TYPE Rubik (display) + Assistant (text)
+   LAYOUT top band with horizon + tabs; chat / library / profile below; phone = one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1d24);--ink:light-dark(#0f3340,#e8f1f0);--soft:light-dark(#5b7680,#9db6b9);
+--sea:light-dark(#0f4c5c,#0f4c5c);--sea2:light-dark(#e7f1f2,#12303a);--line:light-dark(#d5e3e5,#22444f);
+--gold:#e9a23b;--coral:light-dark(#d4644c,#f08a72);--card:light-dark(#f6fafa,#102a33);--bubble:light-dark(#eef5f6,#14343e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--sea);color:#f3efe4;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 0}
+header h1{font-size:clamp(30px,5vw,44px)}
+header p{margin:4px 0 14px;color:#cfe0df;max-width:46ch}
+#horizon{position:absolute;inset:0;width:100%;height:100%}
+nav{display:flex;gap:4px}
+nav button{background:transparent;border:0;color:#d9e6e5;padding:12px 18px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:700}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:22px 60px}
+.view[hidden]{display:none}
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600;min-height:42px}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#2b1a02}
+.btn.sm{padding:5px 12px;min-height:34px;font-size:14px}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],input[type=search],input[type=password],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.muted{color:var(--soft);font-size:14px}
+/* chat */
+.chat-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+#chat{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:min(72vh,760px)}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;white-space:pre-wrap}
+.bot{background:var(--bubble);align-self:flex-start;border-top-right-radius:4px}
+.me{background:var(--sea);color:#f3efe4;align-self:flex-end;border-top-left-radius:4px}
+.sys{align-self:center;font-size:14px;color:var(--soft);text-align:center;max-width:95%;border:1px dashed var(--line);border-radius:12px;padding:8px 14px}
+.opts{display:grid;gap:6px;margin-top:10px;white-space:normal}
+.opt{text-align:right;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:var(--gold)}
+.opt b{font-family:Rubik;min-width:1.4em;color:var(--coral)}
+.opts.row{display:flex;flex-wrap:wrap}
+#composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#composer input{flex:1}
+.codes{display:grid;gap:8px}
+.code{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding-block:8px;cursor:pointer;background:none;border-inline:0;border-top:0;text-align:right}
+.code kbd{font-family:Rubik;font-weight:700;color:var(--coral);min-width:3em}
+aside h3{font-size:18px;margin:0 0 8px}
+aside section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.stars{display:inline-flex;gap:2px;direction:ltr}
+.stars button{background:none;border:0;font-size:26px;cursor:pointer;color:var(--line);padding:2px}
+.stars button.on{color:var(--gold)}
+/* practice */
+#practice{position:fixed;inset:0;background:color-mix(in srgb,var(--sea) 94%,black);color:#f3efe4;z-index:30;display:grid;place-items:center;padding:24px}
+#practice[hidden]{display:none}
+.pbox{width:min(560px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
+.pbox h2{font-size:clamp(24px,4vw,34px)}
+#sun{width:min(260px,62vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ffe2a3,#e9a23b 55%,#c9672e);box-shadow:0 0 0 18px rgba(233,162,59,.12),0 0 0 40px rgba(233,162,59,.06);transform:scale(.62);transition:transform 4s ease-in-out;display:grid;place-items:center;color:#3a2200;font:700 22px Rubik}
+#ptext{font-size:20px;line-height:1.6;min-height:4.8em;max-width:34ch}
+.pbar{width:100%;height:6px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s linear}
+.pctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pctl .btn{background:transparent;color:#f3efe4;border-color:rgba(255,255,255,.35)}
+/* library */
+.lib-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:14px}
+.lib-top h2{font-size:clamp(26px,4vw,36px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.filters{display:grid;gap:10px;margin-bottom:16px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.frow>span{font-weight:700;font-size:14px;min-width:5.5em}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#f3efe4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:16/9;background:var(--sea2);cursor:pointer;border:0;padding:0;width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .dur{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:1px 6px;border-radius:6px;direction:ltr}
+.cbody{padding:12px;display:grid;gap:6px;flex:1;align-content:start}
+.cbody h3{font-family:Assistant;font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:12.5px;background:var(--sea2);border-radius:6px;padding:1px 7px}
+.cact{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap;align-items:center}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--soft)}
+details.panel summary{cursor:pointer;font-weight:700}
+.add-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.add-grid h3{font-size:17px;margin-bottom:6px}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(760px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(5,20,25,.7)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mhead h3{font-size:18px;overflow-wrap:anywhere}
+.mbody{padding:16px;display:grid;gap:12px;overflow-y:auto}
+.video{position:relative;aspect-ratio:16/9;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+/* profile */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-block:14px 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:700 clamp(26px,4vw,34px) Rubik;color:var(--sea)}
+:root[data-theme=dark] .kpi b{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kpi b{color:var(--gold)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.list{display:grid;gap:8px}
+.li{border-bottom:1px solid var(--line);padding-block:8px}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:50;font-weight:600}
+@media(max-width:860px){.chat-grid{grid-template-columns:minmax(0,1fr)}#chat{height:70vh}}
+@media(max-width:600px){nav button{padding:10px 12px}.lib-top{grid-template-columns:minmax(0,1fr)}.msg{max-width:96%}}
+@media(prefers-reduced-motion:reduce){#sun{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg id="horizon" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="g" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#e9a23b" stop-opacity=".55"/><stop offset="1" stop-color="#0f4c5c" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="200" fill="url(#g)"/>
+    <circle cx="240" cy="200" r="70" fill="#e9a23b"/>
+    <circle cx="240" cy="200" r="100" fill="#e9a23b" opacity=".18"/>
+    <path d="M0 178 Q150 168 300 178 T600 178 T900 178 T1200 178 V200 H0Z" fill="#0b3a47"/>
+    <path d="M0 190 Q200 182 400 190 T800 190 T1200 190 V200 H0Z" fill="#082f3a"/>
+  </svg>
+  <div class="wrap">
+    <div><h1>אור</h1><p>עוזר מדיטציה אישי, וספריית סרטוני היוטיוב שבחרת – מסוננת לפי מה שהלב צריך עכשיו.</p></div>
+    <nav role="tablist">
+      <button role="tab" id="t-chat" aria-selected="true" data-v="chat">שיחה עם אור</button>
+      <button role="tab" id="t-lib" aria-selected="false" data-v="lib">הספרייה שלי</button>
+      <button role="tab" id="t-prof" aria-selected="false" data-v="prof">פרופיל ויומן</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- CHAT -->
+  <section class="view" id="v-chat">
+    <div class="chat-grid">
+      <div id="chat">
+        <div id="log" aria-live="polite"></div>
+        <form id="composer"><input id="inp" type="text" autocomplete="off" placeholder="הקלד/י מספר, או קוד: 911 · 000 · מ · יומן" aria-label="הודעה לאור"><button class="btn pri" type="submit">שליחה</button></form>
+      </div>
+      <aside>
+        <section>
+          <h3>כלי גישה מהירה</h3>
+          <div class="codes">
+            <button class="code" data-code="911"><kbd>911</kbd><span>מצב חירום – נשימה מרגיעה ומספרי עזרה</span></button>
+            <button class="code" data-code="000"><kbd>000</kbd><span>תפריט ראשי – מתחילים מחדש</span></button>
+            <button class="code" data-code="מ"><kbd>מ</kbd><span>מוזיקה ומדיטציה מהספרייה שלך</span></button>
+            <button class="code" data-code="יומן"><kbd>יומן</kbd><span>יומן רגשות – כתיבה חופשית</span></button>
+          </div>
+        </section>
+        <section id="memoryBox"><h3>מה אור זוכר</h3><div id="memory" class="muted"></div></section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="v-lib" hidden>
+    <div class="lib-top">
+      <div><h2>הספרייה שלי</h2><p class="muted" id="libCount"></p></div>
+      <div class="frow"><button class="btn" id="exportBtn">גיבוי לקובץ</button><label class="btn">שחזור מגיבוי<input type="file" id="importBackup" accept=".json" hidden></label></div>
+    </div>
+
+    <details class="panel" id="addPanel">
+      <summary>הוספת סרטונים – מהמועדפים ביוטיוב, מפלייליסט או מקישורים</summary>
+      <div class="add-grid">
+        <div>
+          <h3>1 · הדבקת קישורים</h3>
+          <textarea id="pasteUrls" placeholder="הדבק/י קישור אחד או רבים, כל אחד בשורה"></textarea>
+          <button class="btn pri" id="addUrls" style="margin-top:8px">הוסף לספרייה</button>
+        </div>
+        <div>
+          <h3>2 · קובץ מ-Google Takeout</h3>
+          <p class="muted">ב-takeout.google.com בוחרים "YouTube" ← "playlists". הקובץ <b>Liked videos.csv</b> (או כל פלייליסט) נטען כאן במלואו.</p>
+          <label class="btn">בחירת קובץ CSV<input type="file" id="takeout" accept=".csv,.txt,.json" multiple hidden></label>
+        </div>
+        <div>
+          <h3>3 · חיבור ישיר לחשבון יוטיוב</h3>
+          <p class="muted">ייבוא "סרטונים שאהבתי" והפלייליסטים שלך. דורש Client ID של Google (פעם אחת, הסבר בפרופיל).</p>
+          <input type="text" id="clientId" placeholder="OAuth Client ID" dir="ltr">
+          <div class="frow" style="margin-top:8px"><button class="btn pri" id="ytLiked">ייבוא הלייקים שלי</button><button class="btn" id="ytLists">הפלייליסטים שלי</button></div>
+          <select id="ytListSel" hidden style="margin-top:8px"></select>
+        </div>
+        <div>
+          <h3>4 · פלייליסט ציבורי / לא-רשום</h3>
+          <input type="text" id="plUrl" placeholder="קישור לפלייליסט" dir="ltr">
+          <input type="password" id="apiKey" placeholder="YouTube API key" dir="ltr" style="margin-top:6px">
+          <button class="btn" id="plImport" style="margin-top:8px">ייבוא פלייליסט</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="panel filters" style="margin-top:14px">
+      <div class="frow"><input type="search" id="q" placeholder="חיפוש בכותרת, ערוץ או הערות" style="flex:1;min-width:200px">
+        <select id="sort" style="width:auto"><option value="recent">נוספו לאחרונה</option><option value="rating">דירוג</option><option value="plays">הכי נצפים</option><option value="dur">קצרים קודם</option><option value="title">א-ב</option></select></div>
+      <div class="frow" id="fState"><span>מצב פנימי</span></div>
+      <div class="frow" id="fNeed"><span>צורך</span></div>
+      <div class="frow" id="fPath"><span>נתיב</span></div>
+      <div class="frow" id="fTime"><span>אורך</span></div>
+      <div class="frow" id="fMisc"><span>עוד</span></div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="v-prof" hidden>
+    <h2 style="font-size:clamp(26px,4vw,36px)">הפרופיל שלך</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="panel"><h3>תרגולים שעזרו לך (4-5 ⭐)</h3><div id="effective" class="list"></div></div>
+      <div class="panel"><h3>יומן רגשות</h3><div id="journalList" class="list"></div></div>
+      <div class="panel"><h3>היסטוריית מסעות</h3><div id="history" class="list"></div></div>
+      <div class="panel">
+        <h3>הגדרות</h3>
+        <div class="list">
+          <label class="li"><input type="checkbox" id="setAuto"> ניגון אוטומטי של סרטון בסוף תרגול</label>
+          <div class="li"><button class="btn sm" id="resetDisc">הצג שוב את הצהרת האחריות</button></div>
+          <div class="li" id="dangerZone"><button class="btn sm" id="wipe">מחיקת כל הנתונים</button></div>
+        </div>
+        <details style="margin-top:10px"><summary><b>איך משיגים Client ID לחיבור יוטיוב</b></summary>
+          <ol class="muted">
+            <li>console.cloud.google.com ← פרויקט חדש ← "APIs & Services" ← הפעלת <b>YouTube Data API v3</b>.</li>
+            <li>OAuth consent screen ← External ← הוסף/י את עצמך כ-Test user.</li>
+            <li>Credentials ← Create ← OAuth client ID ← Web application. ב-Authorized JavaScript origins הוסף/י <b dir="ltr">http://localhost:8765</b> וגם <b dir="ltr">https://avi7756-design.github.io</b>.</li>
+            <li>מדביקים את ה-Client ID בלשונית הספרייה. הגישה היא לקריאה בלבד.</li>
+          </ol>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="practice" hidden>
+  <div class="pbox">
+    <p class="muted" id="pstep" style="color:#cfe0df"></p>
+    <h2 id="pname"></h2>
+    <div id="sun"></div>
+    <p id="ptext"></p>
+    <div class="pbar"><i id="pfill"></i></div>
+    <div class="pctl"><button class="btn" id="pPause">השהיה</button><button class="btn" id="pNext">לשלב הבא</button><button class="btn" id="pEnd">סיום</button></div>
+  </div>
+</div>
+
+<dialog id="dlg"><div class="mhead"><h3 id="dlgTitle"></h3><button class="btn sm" id="dlgClose">סגירה</button></div><div class="mbody" id="dlgBody"></div></dialog>
+<div id="toast" hidden></div>
+
+<script>
+{
+/* ---------- constants (from the master prompt) ---------- */
+const STATES=[[1,'🌊','ים סוער','הצפה, חרדה, בלבול'],[2,'☁️','עננים כבדים','עצב, כבדות, בדידות'],[3,'🏜️','מדבר צחיח','ריקנות, שחיקה, חוסר אנרגיה'],[4,'🌋','אדמה רועדת','חוסר יציבות, כעס, תסכול'],[5,'🌫️','אור מעורפל','תחושות מעורבות, חוסר בהירות'],[6,'🤔','אני לא בטוח/ה','']];
+const NEEDS=[[1,'🛡️','מקלט בטוח','להרגיש רגוע/ה ומוגן/ה מיד'],[2,'💦','מעיין צלול','להשקיט את רעש המחשבות'],[3,'🔦','מגדלור מכוון','לקבל בהירות, תובנה או כיוון'],[4,'🔥','אש פנימית','להתחבר לכוח, לעוצמה ולאנרגיה'],[5,'🌸','גן מרפא','למצוא איזון, ריפוי והשלמה'],[6,'🤔','אני לא בטוח/ה','']];
+const TIMES=[[1,'⏱️','רגע לנשימה','2-5 דק\''],[2,'🍃','הפסקה קצרה','5-15 דק\''],[3,'🌊','התרעננות','15-30 דק\''],[4,'🛤️','מסע עומק','30+ דק\''],[5,'🗓️','תהליך מתמשך','ליווי לאורך זמן']];
+const PATHS=[[1,'🫁','דרך הגוף','תחושות, נשימה, תנועה'],[2,'💗','דרך הלב','רגשות, חמלה, קבלה'],[3,'🧠','דרך התודעה','מחשבות, התבוננות, מיינדפולנס'],[4,'🎨','דרך הדמיון','ויזואליזציה, דמיון מודרך'],[5,'✨','דרך הרוח','חיבור למשהו גדול ממך, משמעות'],[6,'🤔','שלב/י עבורי את הדרכים','']];
+const TIME_MAX={1:300,2:900,3:1800,4:99999,5:900};
+const DISC='חשוב לי להזכיר: אני כאן כדי לתמוך ולהדריך, אך אינני מהווה תחליף לייעוץ רפואי או פסיכולוגי מקצועי. במקרה של מצוקה, אנא פנה/פני לגורם מוסמך.';
+const B=(i,o,x)=>({t:i,s:x||0,br:o}); // breath step
+/* practices: needs/paths/states tags + steps {t:text,s:seconds,br:[in,hold,out]} */
+const PR={
+ diaphragm:{n:'נשימה סרעפתית מקרקעת',needs:[1,2],paths:[1],states:[1,4],steps:[{t:'שב/י או שכב/י בנוחות. יד אחת על החזה, יד אחת על הבטן.',s:20},{t:'שואפים דרך האף, הבטן מתמלאת כמו בלון. החזה כמעט לא זז.',s:40,br:[4,0,6]},{t:'נשיפה ארוכה מהשפתיים. הנשיפה ארוכה מהשאיפה – זה מה שמרגיע.',s:60,br:[4,0,6]},{t:'שימו לב למשקל הגוף שנתמך על ידי הכיסא או הרצפה. את/ה מוחזק/ת.',s:40,br:[4,0,6]},{t:'עוד כמה נשימות בקצב שלך. אין לאן למהר.',s:40,br:[4,1,6]}]},
+ bodyscan:{n:'סריקת גוף קצרה',needs:[1,5],paths:[1],states:[1,3,5],steps:[{t:'עוצמים עיניים או מרככים את המבט. נשימה אחת עמוקה.',s:20},{t:'מביאים קשב לכפות הרגליים. מה מורגש שם? חום, לחץ, עקצוץ? רק לשים לב.',s:45},{t:'עולים לרגליים, לירכיים ולאגן. כל מקום שמתוח – נושמים אליו ומרככים.',s:50},{t:'הבטן, הגב והחזה. מרגישים את התנועה של הנשימה.',s:50},{t:'הכתפיים, הזרועות והידיים. נותנים לכתפיים לרדת מהאוזניים.',s:45},{t:'הצוואר, הלסת, המצח. מרפים את הלסת. הגוף כולו נושם יחד.',s:45}]},
+ g54321:{n:'5-4-3-2-1 – חזרה לכאן ועכשיו',needs:[1,2],paths:[3],states:[1,4,5],steps:[{t:'נשימה אחת איטית. עכשיו נחזור לרגע הזה דרך החושים.',s:15},{t:'מצא/י 5 דברים שאת/ה רואה. תן/י לכל אחד שם בשקט.',s:40},{t:'4 דברים שאת/ה יכול/ה לגעת בהם. הרגש/י את המרקם.',s:40},{t:'3 צלילים שאת/ה שומע/ת – קרובים ורחוקים.',s:35},{t:'2 ריחות, או שני ריחות שאת/ה אוהב/ת.',s:30},{t:'טעם אחד. ונשימה אחת ארוכה. את/ה כאן.',s:25,br:[4,0,6]}]},
+ safeplace:{n:'המקום הבטוח',needs:[1],paths:[4],states:[1,2,4],steps:[{t:'עוצמים עיניים. נשימה ארוכה פנימה... והחוצה.',s:20,br:[4,0,6]},{t:'דמיין/י מקום שבו את/ה מרגיש/ה בטוח/ה לגמרי. אמיתי או מדומיין.',s:40},{t:'מה את/ה רואה שם? אילו צבעים, איזה אור?',s:40},{t:'מה את/ה שומע/ת? ומה מרגישים על העור – אוויר, חום, מים?',s:40},{t:'במקום הזה שום דבר לא צריך ממך כלום. רק להיות.',s:50},{t:'זכור/י: המקום הזה תמיד זמין לך, נשימה אחת משם.',s:25}]},
+ sun:{n:'הדלקת השמש הפנימית',needs:[4],paths:[4,5],states:[3,2],steps:[{t:'שב/י זקוף/ה, כפות רגליים על הרצפה. שלוש נשימות מלאות.',s:25,br:[4,1,4]},{t:'דמיין/י נקודת אור קטנה במרכז הבטן, מעט מעל הטבור.',s:35},{t:'עם כל שאיפה הנקודה מתחממת וגדלה, כמו שמש שעולה מהים.',s:50,br:[4,1,4]},{t:'האור מתפשט לחזה, לזרועות, לכפות הידיים. מורגש חום.',s:45},{t:'השמש ממלאת את כל הגוף. זו האנרגיה שלך – היא הייתה שם תמיד.',s:45},{t:'בחר/י מילה אחת שמתארת את הכוח הזה ואמור/י אותה בלב.',s:30}]},
+ movement:{n:'תנועה עדינה מעוררת',needs:[4],paths:[1],states:[3,2],steps:[{t:'עומדים, ברכיים רכות. שאיפה – הידיים עולות למעלה.',s:30,br:[4,0,4]},{t:'נשיפה – הידיים יורדות. עוד כמה פעמים, בקצב הנשימה.',s:40,br:[4,0,4]},{t:'מנערים בעדינות את הידיים, ואז את הרגליים. משחררים.',s:40},{t:'סיבובי כתפיים לאחור, איטיים. הצוואר נע בעדינות מצד לצד.',s:40},{t:'עומדים בשקט ומרגישים את הדופק ואת החיים בגוף.',s:30}]},
+ emotions:{n:'מיינדפולנס של רגשות',needs:[3],paths:[3,2],states:[2,5],steps:[{t:'שלוש נשימות רגילות. אין צורך לשנות דבר.',s:20},{t:'שאל/י את עצמך: מה אני מרגיש/ה ברגע זה? תן/י לרגש שם – "יש כאן עצב", "יש כאן פחד".',s:50},{t:'איפה הרגש יושב בגוף? בגרון, בחזה, בבטן? מה הצורה, הגודל, הטמפרטורה?',s:50},{t:'נושמים אל המקום הזה. לא מנסים לגרש – רק לפנות לו מקום.',s:50,br:[4,0,6]},{t:'שאל/י בעדינות: מה הרגש הזה מבקש ממני? חכה/י לתשובה בלי לחפש אותה.',s:50},{t:'רגשות הם מזג אוויר. את/ה השמיים.',s:20}]},
+ compassion:{n:'חמלה עצמית – יד על הלב',needs:[5,1],paths:[2],states:[2,4],steps:[{t:'הנח/י יד על הלב. הרגש/י את החום של כף היד.',s:25},{t:'אמור/י לעצמך בשקט: "זה רגע קשה. קושי הוא חלק מלהיות אדם."',s:40},{t:'"גם אחרים מרגישים כך. אני לא לבד."',s:35},{t:'"שאהיה עדין/ה עם עצמי. שאתן לעצמי את מה שאני צריך/ה."',s:45},{t:'דמיין/י חבר/ה קרוב/ה אומר/ת לך את המילים האלה. איך זה מרגיש?',s:45},{t:'נשימה אחת עמוקה, והיד נשארת על הלב עוד רגע.',s:20,br:[4,0,6]}]},
+ clouds:{n:'מחשבות כעננים',needs:[2,3],paths:[3,4],states:[1,5,4],steps:[{t:'עוצמים עיניים. נשימה רגילה ורכה.',s:20},{t:'דמיין/י שמיים כחולים ורחבים. את/ה שוכב/ת על הדשא ומביט/ה.',s:35},{t:'כל מחשבה שעולה – הניח/י אותה על ענן, וראה/י אותו חולף.',s:60},{t:'אין צורך לעצור מחשבות. רק לשים כל אחת על ענן.',s:60},{t:'שים/י לב לרווח בין העננים. השקט הזה שייך לך.',s:40}]},
+ spring:{n:'המעיין הצלול',needs:[2],paths:[4],states:[1,4,5],steps:[{t:'נשימה ארוכה. דמיין/י שביל ביער שמוביל למעיין.',s:30,br:[4,0,6]},{t:'המים במעיין עכורים מעט – כמו המחשבות. את/ה מתיישב/ת לידם.',s:40},{t:'עם כל נשיפה, החול שוקע לקרקעית. המים מתבהרים.',s:60,br:[4,0,6]},{t:'עכשיו אפשר לראות עד הקרקעית. המים צלולים ושקטים.',s:45},{t:'טבול/י את הידיים במים הקרירים. הצלילות עוברת אלייך.',s:35}]},
+ lighthouse:{n:'המגדלור הפנימי',needs:[3],paths:[4,5],states:[5,2],steps:[{t:'נשימה עמוקה. דמיין/י חוף בלילה, ומגדלור על הצוק.',s:30},{t:'את/ה עולה במדרגות המגדלור. עם כל מדרגה המחשבות נרגעות.',s:45},{t:'בראש המגדלור, האור מסתובב ומאיר את הים.',s:35},{t:'נסח/י בלב שאלה אחת שמעסיקה אותך.',s:35},{t:'תן/י לאור להאיר את השאלה. מה הצעד הקטן הבא? לא צריך את כל הדרך.',s:60},{t:'רשום/י לעצמך את מה שעלה, גם אם זה קטן.',s:20}]},
+ garden:{n:'הגן המרפא',needs:[5],paths:[4,2],states:[2,3],steps:[{t:'עוצמים עיניים. שער עץ ישן נפתח לגן שקט.',s:30},{t:'הצמחים כאן גדלים בקצב שלהם. אין מהירות, אין מטרה.',s:40},{t:'מצא/י פינה בגן שמושכת אותך ושב/י בה.',s:40},{t:'מה בך צריך ריפוי היום? דמיין/י אותו כצמח קטן.',s:45},{t:'השקה/י אותו במים, באור, במילה טובה. הוא לא צריך לפרוח היום.',s:50},{t:'כשתצא/י מהגן, חלק ממנו נשאר איתך.',s:20}]},
+ bigger:{n:'חיבור למשהו גדול ממך',needs:[3,5,4],paths:[5],states:[2,3,5],steps:[{t:'שב/י בשקט. הרגש/י את הנשימה נכנסת ויוצאת מעצמה.',s:30},{t:'האוויר הזה עבר דרך עצים, ים ואנשים רבים לפנייך.',s:40},{t:'דמיין/י את עצמך כגל אחד באוקיינוס גדול. נפרד, ובכל זאת חלק מהכל.',s:50},{t:'מה נותן לחייך משמעות? אדם, ערך, רגע. הנח/י לו לעלות.',s:50},{t:'הודה/י על דבר אחד קטן מהיום.',s:35},{t:'נשימה אחרונה. את/ה חלק ממשהו גדול ומחבק.',s:20,br:[4,0,6]}]},
+ sos:{n:'דקה של נשימה',needs:[],paths:[],states:[],hidden:1,steps:[{t:'אני כאן איתך. נשום/נשמי איתי.',s:10,br:[4,0,6]},{t:'שאיפה דרך האף... נשיפה ארוכה דרך הפה.',s:30,br:[4,0,6]},{t:'כפות הרגליים על הרצפה. את/ה כאן, ברגע הזה.',s:20,br:[4,0,6]}]}
+};
+const KEYW={state:{1:/חרד|לחץ|panic|anxiety|stress|calm|רוגע/i,2:/עצב|בדיד|sad|grief|lonel|depress/i,3:/אנרגי|שחיק|energy|burnout|motivat|מוטיב/i,4:/כעס|anger|frustrat|תסכול|grounding|קרקוע/i,5:/בהיר|clarity|focus|ריכוז|confus/i},
+ need:{1:/רוגע|calm|safe|בטוח|relax|הרפי/i,2:/שקט|quiet|mind|מחשב|thought|sleep|שינה|מרדים/i,3:/בהיר|clarity|insight|focus|ממקד|ריכוז|כיוון/i,4:/כוח|energy|power|אנרגי|morning|בוקר|מוטיב|motivat/i,5:/ריפוי|heal|balance|איזון|compassion|חמלה|chakra|צ'קר/i},
+ path:{1:/נשימ|breath|body|גוף|yoga|יוגה|scan|סריק/i,2:/לב|heart|love|אהבה|חמלה|compassion|metta/i,3:/מיינדפול|mindful|thought|מחשב|awareness/i,4:/דמיון|guided|מודרך|visualiz|ויזואל|journey|מסע/i,5:/רוח|spirit|soul|נשמה|prayer|תפיל|universe|יקום|chakra|קבל/i}};
+
+/* ---------- store ---------- */
+const KEY='or_app_v4';
+let S={videos:[],sessions:[],journal:[],settings:{clientId:'',auto:false},lastDisc:0,seen:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('לא הצלחתי לשמור בדפדפן – כדאי לגבות לקובץ');}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3200);};
+const fmtDur=s=>{if(!s)return'';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+const isoDur=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'');return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0;};
+const dateHe=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ ['chat','lib','prof'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='lib')renderLib();if(v==='prof')renderProf();}
+
+/* ---------- chat engine ---------- */
+const log=$('#log');let C={};
+function bot(html,opts,row){const d=document.createElement('div');d.className='msg bot';d.innerHTML=html;
+ if(opts){const o=document.createElement('div');o.className='opts'+(row?' row':'');
+  o.innerHTML=opts.map(x=>`<button class="opt" data-v="${esc(x[0])}">${x[1]!==undefined?`<b>${esc(x[1])}</b>`:''}<span>${x[2]}</span></button>`).join('');
+  o.onclick=e=>{const b=e.target.closest('.opt');if(b)handle(b.dataset.v,b.querySelector('span').textContent);};d.appendChild(o);}
+ log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function me(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;log.appendChild(d);}
+const qOpts=arr=>arr.map(x=>[x[0],x[0]+'',`${x[1]} <strong>${esc(x[2])}</strong>${x[3]?' – '+esc(x[3]):''}`]);
+
+function start(fresh){C={step:'q1',a:{}};if(fresh)log.innerHTML='';
+ if(!S.lastDisc||Date.now()-S.lastDisc>7*864e5){sys(DISC);S.lastDisc=Date.now();save();}
+ bot('שלום, נשמה יקרה 💚 שמי אור, ואני כאן כדי לצעוד איתך. בוא/י ניקח נשימה עמוקה יחד... ונתחיל.\nכדי שאבין איך לעזור לך בצורה הטובה ביותר, אשאל אותך 4 שאלות קצרות. פשוט הקלד/י את המספר המתאים לך.');
+ ask1();}
+const ask1=()=>{C.step='q1';bot('<strong>1️⃣ איך הים הפנימי שלך מרגיש עכשיו?</strong>',qOpts(STATES));};
+const ask2=()=>{C.step='q2';bot('<strong>2️⃣ למה הלב שלך הכי זקוק ברגע זה?</strong>',qOpts(NEEDS));};
+const ask3=()=>{C.step='q3';bot('<strong>3️⃣ כמה זמן יש לך עבור עצמך כעת?</strong>',qOpts(TIMES));};
+const ask4=()=>{C.step='q4';bot('<strong>4️⃣ מהי הדרך שהכי נכונה לך היום?</strong>',qOpts(PATHS));};
+
+function handle(raw,label){const v=String(raw).trim();if(!v)return;me(label||v);
+ if(v==='911')return emergency();
+ if(v==='000'){sys('חוזרים לתפריט הראשי');return ask1Fresh();}
+ if(v==='מ')return music();
+ if(v==='יומן')return journalOpen();
+ const n=parseInt(v,10);
+ switch(C.step){
+  case'q1':if(n>=1&&n<=6){C.a.state=n;return memoryCheck();}break;
+  case'mem':if(v==='back'){return buildPlan(C.memPr);}if(v==='new'){return ask2();}break;
+  case'q2':if(n>=1&&n<=6){C.a.need=n;return ask3();}break;
+  case'q3':if(n>=1&&n<=5){C.a.time=n;return ask4();}break;
+  case'q4':if(n>=1&&n<=6){C.a.path=n;return buildPlan();}break;
+  case'plan':if(v==='go')return runPlan();if(v==='other')return buildPlan(null,true);break;
+  case'feedback':if(n>=1&&n<=5)return feedback(n);break;
+  case'feel':return feel(v);
+  case'journal':if(v==='done'){C.step=C.prev||'q1';return bot('תודה ששיתפת 🙏 המילים שלך שמורות ביומן. מה תרצה/י עכשיו? אפשר להקליד 000 להתחלה חדשה.');}
+   S.journal.unshift({t:Date.now(),text:v});save();renderMemory();return bot('שמעתי אותך. כתבתי את זה ביומן שלך, בלי שיפוט. אפשר להמשיך לכתוב, או לסיים.',[['done','','סיום היומן']],1);
+  case'music':return musicPick(v);
+ }
+ bot('אני כאן 💚 כדי שאבין, אפשר לבחור מהאפשרויות או להקליד את המספר המתאים. בכל רגע: 000 לתפריט, 911 לחירום.');}
+const ask1Fresh=()=>{C={step:'q1',a:{}};ask1();};
+
+function memoryCheck(){const past=S.sessions.filter(s=>s.state===C.a.state&&s.rating>=4&&PR[s.pr]);
+ if(!past.length)return ask2();
+ const best=past.sort((a,b)=>b.rating-a.rating||b.t-a.t)[0];C.memPr=best.pr;C.a=Object.assign({},C.a,{need:best.need,time:best.time,path:best.path});C.step='mem';
+ bot(`אני זוכר שבפעם הקודמת שחשת "${esc(STATES[C.a.state-1][2])}", התרגול "<strong>${esc(PR[best.pr].n)}</strong>" עזר מאוד (${'⭐'.repeat(best.rating)}). האם תרצה/י שנחזור אליו, או שננסה משהו חדש?`,[['back','','נחזור אליו'],['new','','ננסה משהו חדש']],1);}
+
+/* smart matching engine */
+function resolve(a){let need=a.need,path=a.path,state=a.state;
+ if(need===6)need={1:1,2:5,3:4,4:2,5:3,6:1}[state];
+ return{state,need,path,time:a.time};}
+function pickPractices(a,skip){const r=resolve(a);let first=null,why='';
+ if(r.state===1&&r.need===1){first='diaphragm';why='קרקוע מיידי';}
+ else if(r.state===3&&r.need===4){first=r.path===1?'movement':'sun';why='הנעת אנרגיה';}
+ else if(r.state===2&&r.need===3){first='emotions';why='קבלת פרספקטיבה';}
+ const score=k=>{const p=PR[k];if(p.hidden)return-1;let s=0;if(p.needs.includes(r.need))s+=3;if(r.path!==6&&p.paths.includes(r.path))s+=2;if(r.path===6&&p.paths.some(x=>x===1||x===4))s+=1;if(p.states.includes(r.state))s+=2;
+  const hist=S.sessions.filter(x=>x.pr===k&&x.state===r.state);if(hist.length)s+=hist.reduce((t,x)=>t+(x.rating-3),0)/hist.length;
+  if(skip&&skip.includes(k))s-=20;return s;};
+ const ranked=Object.keys(PR).sort((x,y)=>score(y)-score(x));
+ if(!first||(skip&&skip.includes(first)))first=ranked[0];
+ if(!why)why={1:'מקלט ורוגע',2:'השקטת המחשבות',3:'בהירות וכיוון',4:'התחברות לכוח',5:'ריפוי ואיזון'}[r.need];
+ let second=null;
+ if(r.time>=3||r.path===6){second=ranked.find(k=>k!==first&&(r.path!==6||PR[k].paths[0]!==PR[first].paths[0]));}
+ return{first,second,why,r};}
+const factor=t=>({1:.8,2:1.7,3:2.6,4:4,5:1.4}[t]);
+function recVideos(r,n=3){const max=TIME_MAX[r.time]||99999;
+ return S.videos.map(v=>{let s=0;const g=v.tags||{};if((g.needs||[]).includes(r.need))s+=3;if((g.states||[]).includes(r.state))s+=2;if(r.path!==6&&(g.paths||[]).includes(r.path))s+=2;
+  if(v.dur&&v.dur<=max)s+=1;if(v.dur&&v.dur>max*1.5)s-=2;s+=(v.rating||0)/2+Math.min(v.plays||0,5)*.1;return{v,s};})
+  .filter(x=>x.s>=2.5).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.v);}
+
+function buildPlan(forcePr,other){const a=C.a;let p;
+ if(forcePr){p={first:forcePr,second:null,why:'מה שכבר עזר לך',r:resolve(a)};}
+ else p=pickPractices(a,other?[C.plan?.first,C.plan?.second].filter(Boolean):null);
+ C.plan=p;C.step='plan';const r=p.r;
+ const mins=Math.max(2,Math.round(PR[p.first].steps.reduce((t,s)=>t+s.s,0)*factor(r.time)/60));
+ const vids=r.time>=2?recVideos(r):[];C.vids=vids;
+ let txt=`תודה ששיתפת. הקשבתי ללבך. הרכבתי עבורך מסע קצר של <strong>${esc(p.why)}</strong>.\nהוא יתחיל ב"<strong>${esc(PR[p.first].n)}</strong>" (כ-${mins} דק')`;
+ if(p.second)txt+=` וימשיך ל"<strong>${esc(PR[p.second].n)}</strong>"`;
+ if(vids.length)txt+=`, ובסופו ממתין לך סרטון מהספרייה שלך: "${esc(vids[0].title)}"`;
+ txt+='.';
+ if(r.time===5)txt+='\nמכיוון שבחרת בתהליך מתמשך – אציע לך לחזור לתרגול הזה כל יום השבוע, ואזכור איך הוא עובד עבורך.';
+ txt+='\n\nהאם את/ה מוכן/ה להתחיל?';
+ bot(txt,[['go','','כן, מתחילים 🙏'],['other','','הצע/י משהו אחר']],1);}
+
+/* practice player */
+let P=null;const sun=$('#sun');
+function runPlan(){const p=C.plan;const list=[p.first,p.second].filter(Boolean);openPractice(list,factor(p.r.time),()=>afterPractice());}
+function openPractice(keys,f,done){const steps=[];keys.forEach(k=>PR[k].steps.forEach(s=>steps.push(Object.assign({},s,{pr:k,s:Math.max(10,Math.round(s.s*f))}))));
+ P={steps,i:-1,done,paused:false,left:0,keys};$('#practice').hidden=false;nextStep();tick();}
+function nextStep(){if(!P)return;P.i++;if(P.i>=P.steps.length)return endPractice(true);const s=P.steps[P.i];P.left=s.s;P.total=s.s;P.phase=0;P.phT=0;
+ $('#pname').textContent=PR[s.pr].n;$('#ptext').textContent=s.t;$('#pstep').textContent=`שלב ${P.i+1} מתוך ${P.steps.length}`;sun.textContent='';sun.style.transform='scale(.7)';}
+function tick(){clearInterval(P._iv);P._iv=setInterval(()=>{if(!P||P.paused)return;const s=P.steps[P.i];
+ if(s.br){const[a,h,o]=s.br;const seq=[['שאיפה',a,1],['החזקה',h,1],['נשיפה',o,.6]].filter(x=>x[1]>0);
+  if(P.phT<=0){const ph=seq[P.phase%seq.length];P.phT=ph[1];sun.style.transitionDuration=ph[1]+'s';sun.style.transform=`scale(${ph[2]})`;sun.dataset.lbl=ph[0];P.phase++;}
+  sun.textContent=sun.dataset.lbl+' '+P.phT;P.phT--;}
+ P.left--;$('#pfill').style.width=(100*(P.total-P.left)/P.total)+'%';if(P.left<=0)nextStep();},1000);}
+function endPractice(full){if(!P)return;clearInterval(P._iv);const d=P.done;P=null;$('#practice').hidden=true;d&&d(full);}
+$('#pNext').onclick=()=>nextStep();$('#pEnd').onclick=()=>endPractice(false);
+$('#pPause').onclick=e=>{if(!P)return;P.paused=!P.paused;e.target.textContent=P.paused?'המשך':'השהיה';};
+
+function afterPractice(){if(C.vids&&C.vids.length){bot('לסיום המסע, הנה מהספרייה שלך:',C.vids.map(v=>['vid:'+v.id,'▶',esc(v.title)+(v.dur?` <span class="muted">(${fmtDur(v.dur)})</span>`:'')]));
+  if(S.settings.auto)openPlayer(C.vids[0].id);}
+ C.step='feedback';bot('איך את/ה מרגיש/ה עכשיו? והאם תרגול זה היה מועיל עבורך? (דרג/י מ-1 עד 5 כוכבים ⭐)',[1,2,3,4,5].map(n=>[n,'',('⭐'.repeat(n))]),1);}
+log.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&b.dataset.v.startsWith('vid:')){e.stopPropagation();openPlayer(b.dataset.v.slice(4));}},true);
+function feedback(n){const p=C.plan;S.sessions.unshift({t:Date.now(),state:C.a.state,need:C.a.need,time:C.a.time,path:C.a.path,pr:p.first,second:p.second,rating:n});save();renderMemory();
+ C.step='feel';bot(n>=4?'איזה יופי 💚 אזכור שהתרגול הזה עובד עבורך. רוצה לכתוב במילה או שתיים איך את/ה מרגיש/ה? (או הקלד/י "דלג")':'תודה על הכנות 🙏 בפעם הבאה ננסה כיוון אחר. רוצה לכתוב במילה או שתיים איך את/ה מרגיש/ה? (או "דלג")');}
+function feel(v){if(v!=='דלג'){S.sessions[0].note=v;save();}C.step='end';bot('אני כאן בכל פעם שתצטרך/י. הקלד/י 000 למסע חדש, או "יומן" לכתיבה חופשית ✨');}
+
+function emergency(){C.prev=C.step;bot('אני כאן איתך. נשום/נשמי. אם את/ה חש/ה במצוקה קשה, חשוב לפנות לאיש מקצוע. קו החירום של ער"ן הוא <strong>1201</strong>.\nבסכנה מיידית: מד"א <strong>101</strong> · משטרה <strong>100</strong>.');
+ openPractice(['sos'],1,()=>{bot('אני עדיין כאן 💚 ער"ן זמינים 24/7 בטלפון 1201. כשתרצה/י, נוכל להמשיך – הקלד/י 000.');});}
+function journalOpen(){C.prev=C.step==='journal'?C.prev:C.step;C.step='journal';bot('מרחב היומן פתוח בפניך. כתוב/כתבי כל מה שעולה על לבך. אני אקשיב ללא שיפוט.');}
+function music(){C.prev=C.step;C.step='music';bot('איזה סוג של מוזיקה או מדיטציה תרצה/י לשמוע כעת?',[['רגועה','','🌊 רגועה'],['ממקדת','','🔦 ממקדת'],['מרדימה','','🌙 מרדימה'],['אנרגטית','','🔥 אנרגטית']],1);}
+function musicPick(v){const map={'רגועה':/calm|relax|רוגע|רגוע|peace|שלו/i,'ממקדת':/focus|ממקד|ריכוז|study|concentr/i,'מרדימה':/sleep|שינה|מרדים|night|לילה/i,'אנרגטית':/energy|אנרגי|morning|בוקר|motivat/i};
+ const re=map[v]||new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+ const tagNeed={'רגועה':1,'ממקדת':3,'מרדימה':2,'אנרגטית':4}[v];
+ const hits=S.videos.filter(x=>re.test(x.title+' '+(x.channel||'')+' '+(x.notes||''))||(tagNeed&&(x.tags?.needs||[]).includes(tagNeed))).sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
+ const q=encodeURIComponent(v+' מדיטציה מוזיקה '+(v==='מרדימה'?'שינה':''));
+ C.step=C.prev||'end';
+ if(hits.length)bot(`מצאתי בספרייה שלך ${hits.length} סרטונים מתאימים:`,hits.map(x=>['vid:'+x.id,'▶',esc(x.title)]));
+ else bot('עדיין אין בספרייה שלך סרטון שמתאים לזה.');
+ bot(`אפשר גם <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">לחפש ביוטיוב</a> – וכל סרטון שאהבת אפשר להוסיף לספרייה ולתייג, ואזכור אותו בפעם הבאה.\n<span class="muted">הנגן משתמש במצב פרטיות מוגברת של יוטיוב; פרסומות נקבעות על ידי יוטיוב ולא ניתן לחסום אותן מכאן.</span>`);}
+
+$('#composer').onsubmit=e=>{e.preventDefault();const v=$('#inp').value;$('#inp').value='';handle(v);};
+document.querySelectorAll('.code').forEach(b=>b.onclick=()=>{show('chat');handle(b.dataset.code);});
+
+function renderMemory(){const m=$('#memory');const s=S.sessions;
+ if(!s.length){m.textContent='עדיין אין מסעות. אחרי כל תרגול אשאל איך היה, ואלמד מה עוזר לך.';return;}
+ const top=s.filter(x=>x.rating>=4).slice(0,3);const pathC={};s.forEach(x=>pathC[x.path]=(pathC[x.path]||0)+1);const fav=Object.entries(pathC).sort((a,b)=>b[1]-a[1])[0];
+ m.innerHTML=`<div>${s.length} מסעות · נתיב מועדף: ${esc(PATHS[fav[0]-1][1]+' '+PATHS[fav[0]-1][2])}</div>`+top.map(x=>`<div class="li">${STATES[x.state-1][1]} ${esc(STATES[x.state-1][2])} ← ${esc(PR[x.pr]?.n||'')} ${'⭐'.repeat(x.rating)}</div>`).join('');}
+
+/* ---------- library ---------- */
+const F={states:new Set(),needs:new Set(),paths:new Set(),time:0,minRate:0,untagged:false};
+function chipRow(el,arr,set,key){el.insertAdjacentHTML('beforeend',arr.filter(x=>x[0]!==6).map(x=>`<button class="chip" aria-pressed="false" data-k="${key}" data-v="${x[0]}">${x[1]} ${esc(x[2])}</button>`).join(''));}
+chipRow($('#fState'),STATES,F.states,'states');chipRow($('#fNeed'),NEEDS,F.needs,'needs');chipRow($('#fPath'),PATHS,F.paths,'paths');
+$('#fTime').insertAdjacentHTML('beforeend',[[1,'עד 5 דק\''],[2,'עד 15'],[3,'עד 30'],[4,'30+']].map(x=>`<button class="chip" aria-pressed="false" data-k="time" data-v="${x[0]}">${x[1]}</button>`).join(''));
+$('#fMisc').insertAdjacentHTML('beforeend',`<button class="chip" aria-pressed="false" data-k="rate" data-v="4">⭐ 4 ומעלה</button><button class="chip" aria-pressed="false" data-k="untagged" data-v="1">ללא תיוג</button><button class="chip" data-k="clear" data-v="0">ניקוי סינון</button>`);
+document.querySelector('.filters').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k,v=+c.dataset.v;
+ if(k==='clear'){F.states.clear();F.needs.clear();F.paths.clear();F.time=0;F.minRate=0;F.untagged=false;document.querySelectorAll('.filters .chip').forEach(x=>x.setAttribute('aria-pressed','false'));$('#q').value='';return renderLib();}
+ if(k==='time'){F.time=F.time===v?0:v;document.querySelectorAll('[data-k=time]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===F.time));return renderLib();}
+ const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);
+ if(k==='rate')F.minRate=on?4:0;else if(k==='untagged')F.untagged=on;else{on?F[k].add(v):F[k].delete(v);}renderLib();};
+$('#q').oninput=()=>renderLib();$('#sort').onchange=()=>renderLib();
+const inBucket=(d,b)=>!d?false:b===1?d<=300:b===2?d<=900:b===3?d<=1800:d>1800;
+function filtered(){const q=$('#q').value.trim().toLowerCase();
+ let L=S.videos.filter(v=>{const g=v.tags||{};
+  if(q&&!(v.title+' '+(v.channel||'')+' '+(v.notes||'')).toLowerCase().includes(q))return false;
+  for(const k of['states','needs','paths'])if(F[k].size&&![...F[k]].some(x=>(g[k]||[]).includes(x)))return false;
+  if(F.time&&!inBucket(v.dur,F.time))return false;if(F.minRate&&(v.rating||0)<F.minRate)return false;
+  if(F.untagged&&((g.states||[]).length+(g.needs||[]).length+(g.paths||[]).length))return false;return true;});
+ const s=$('#sort').value;L.sort(s==='rating'?(a,b)=>(b.rating||0)-(a.rating||0):s==='plays'?(a,b)=>(b.plays||0)-(a.plays||0):s==='dur'?(a,b)=>(a.dur||1e9)-(b.dur||1e9):s==='title'?(a,b)=>a.title.localeCompare(b.title,'he'):(a,b)=>b.added-a.added);return L;}
+function tagChips(v){const g=v.tags||{};return[...(g.states||[]).map(x=>STATES[x-1]),...(g.needs||[]).map(x=>NEEDS[x-1]),...(g.paths||[]).map(x=>PATHS[x-1])].map(x=>`<span class="tag">${x[1]} ${esc(x[2])}</span>`).join('');}
+function renderLib(){const L=filtered();$('#libCount').textContent=`${S.videos.length} סרטונים בספרייה${L.length!==S.videos.length?` · ${L.length} מוצגים`:''}`;
+ if(!S.videos.length){$('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><h3>הספרייה עדיין ריקה</h3><p>פתח/י את "הוספת סרטונים" למעלה – הדבקת קישורים, קובץ Takeout של המועדפים, או חיבור ישיר ליוטיוב.<br>כל סרטון מתויג אוטומטית לפי הכותרת, ואפשר לדייק את התיוג.</p></div>`;$('#addPanel').open=true;return;}
+ if(!L.length){$('#grid').innerHTML='<div class="empty" style="grid-column:1/-1">אין סרטונים שעונים על הסינון. נסה/י להסיר מסנן.</div>';return;}
+ $('#grid').innerHTML=L.map(v=>`<article class="card"><button class="thumb" data-play="${esc(v.id)}" aria-label="ניגון ${esc(v.title)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg">${v.dur?`<span class="dur">${fmtDur(v.dur)}</span>`:''}</button>
+ <div class="cbody"><h3>${esc(v.title)}</h3><div class="muted">${esc(v.channel||'')}${v.plays?` · ${v.plays} צפיות`:''}</div><div class="tags">${tagChips(v)}</div></div>
+ <div class="cact"><span class="stars" data-rate="${esc(v.id)}">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(v.rating||0)?'on':''}" aria-label="${n} כוכבים">★</button>`).join('')}</span><button class="btn sm" data-edit="${esc(v.id)}">תיוג</button><button class="btn sm" data-del="${esc(v.id)}">הסרה</button></div></article>`).join('');}
+$('#grid').onclick=e=>{const t=e.target;const pl=t.closest('[data-play]');if(pl)return openPlayer(pl.dataset.play);
+ const st=t.closest('[data-rate] button');if(st){const v=byId(st.parentNode.dataset.rate);v.rating=+st.dataset.n===v.rating?0:+st.dataset.n;save();return renderLib();}
+ const ed=t.closest('[data-edit]');if(ed)return openEdit(ed.dataset.edit);
+ const dl=t.closest('[data-del]');if(dl){if(dl.dataset.sure){S.videos=S.videos.filter(x=>x.id!==dl.dataset.del);save();renderLib();toast('הוסר מהספרייה');}else{dl.dataset.sure=1;dl.textContent='בטוח? לחץ שוב';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.textContent='הסרה';}},3000);}}};
+const byId=id=>S.videos.find(v=>v.id===id);
+
+function autoTag(v){const txt=v.title+' '+(v.channel||'')+' '+(v.desc||'');const g={states:[],needs:[],paths:[]};
+ for(const[k,dst]of[['state','states'],['need','needs'],['path','paths']])for(const[n,re]of Object.entries(KEYW[k]))if(re.test(txt))g[dst].push(+n);v.tags=g;delete v.desc;}
+function upsert(list){let added=0;list.forEach(o=>{if(!o.id)return;const ex=byId(o.id);
+ if(ex){if(o.title&&ex.title===ex.id)ex.title=o.title;if(o.channel&&!ex.channel)ex.channel=o.channel;if(o.dur&&!ex.dur)ex.dur=o.dur;return;}
+ const v={id:o.id,title:o.title||o.id,channel:o.channel||'',dur:o.dur||0,added:Date.now()-added,rating:0,plays:0,notes:'',desc:o.desc||''};autoTag(v);S.videos.push(v);added++;});save();return added;}
+const ID_RE=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/g;
+function extractIds(text){const ids=new Set();let m;ID_RE.lastIndex=0;while((m=ID_RE.exec(text)))ids.add(m[1]);
+ text.split(/[\s,;"]+/).forEach(c=>{if(/^[A-Za-z0-9_-]{11}$/.test(c)&&/[0-9_-]|[A-Z].*[a-z]|[a-z].*[A-Z]/.test(c))ids.add(c);});return[...ids];}
+async function enrich(ids){const todo=ids.filter(id=>{const v=byId(id);return v&&v.title===v.id;});let i=0,done=0;
+ const worker=async()=>{while(i<todo.length){const id=todo[i++];const u=encodeURIComponent('https://www.youtube.com/watch?v='+id);
+   for(const ep of['https://www.youtube.com/oembed?format=json&url=','https://noembed.com/embed?url=']){try{const r=await fetch(ep+u);
+    if(r.ok){const j=await r.json();if(j.title){const v=byId(id);v.title=j.title;v.channel=j.author_name||'';autoTag(v);break;}}}catch(e){}}done++;if(done%10===0){save();renderLib();}}};
+ await Promise.all([1,2,3,4].map(worker));save();renderLib();}
+async function addIds(ids,src){if(!ids.length)return toast('לא נמצאו קישורי יוטיוב');const n=upsert(ids.map(id=>({id})));toast(`נוספו ${n} סרטונים${src?' מ'+src:''} · טוען כותרות…`);renderLib();enrich(ids);}
+$('#addUrls').onclick=()=>{addIds(extractIds($('#pasteUrls').value));$('#pasteUrls').value='';};
+$('#takeout').onchange=async e=>{let all=[];for(const f of e.target.files)all=all.concat(extractIds(await f.text()));addIds([...new Set(all)],'הקובץ');e.target.value='';};
+
+/* YouTube API: OAuth (liked + my playlists) and API key (public playlist) */
+$('#clientId').value=S.settings.clientId||'';$('#clientId').onchange=e=>{S.settings.clientId=e.target.value.trim();save();};
+let token=null;
+function loadGis(){return new Promise((ok,no)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no();document.head.appendChild(s);});}
+async function auth(){if(token)return token;const cid=$('#clientId').value.trim();if(!cid){toast('צריך להדביק Client ID (הסבר בלשונית פרופיל)');throw 0;}
+ S.settings.clientId=cid;save();await loadGis();
+ return new Promise((ok,no)=>{google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/youtube.readonly',callback:r=>{if(r.error){toast('ההתחברות נכשלה');no(r);}else{token=r.access_token;setTimeout(()=>token=null,50*60e3);ok(token);}}}).requestAccessToken();});}
+async function yt(path,params,key){const u=new URL('https://www.googleapis.com/youtube/v3/'+path);Object.entries(params).forEach(([k,v])=>v&&u.searchParams.set(k,v));if(key)u.searchParams.set('key',key);
+ const r=await fetch(u,key?{}:{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error?.message||r.status);return r.json();}
+const fromVideo=it=>({id:it.id,title:it.snippet?.title,channel:it.snippet?.channelTitle,dur:isoDur(it.contentDetails?.duration),desc:(it.snippet?.tags||[]).join(' ')+' '+(it.snippet?.description||'').slice(0,300)});
+async function pageAll(path,params,key,cap=2000){let out=[],pt='';do{const j=await yt(path,Object.assign({},params,{pageToken:pt}),key);out=out.concat(j.items||[]);pt=j.nextPageToken;toast(`נטענו ${out.length}…`);}while(pt&&out.length<cap);return out;}
+async function details(ids,key){let out=[];for(let i=0;i<ids.length;i+=50){const j=await yt('videos',{part:'snippet,contentDetails',id:ids.slice(i,i+50).join(','),maxResults:50},key);out=out.concat(j.items.map(fromVideo));}return out;}
+$('#ytLiked').onclick=async()=>{try{await auth();const items=await pageAll('videos',{myRating:'like',part:'snippet,contentDetails',maxResults:50});const n=upsert(items.map(fromVideo));toast(`יובאו ${n} סרטונים חדשים מהלייקים`);renderLib();}catch(e){if(e)toast('שגיאה: '+(e.message||e));}};
+$('#ytLists').onclick=async()=>{try{await auth();const pl=await pageAll('playlists',{mine:'true',part:'snippet,contentDetails',maxResults:50});const sel=$('#ytListSel');
+ sel.innerHTML='<option value="">בחר/י פלייליסט לייבוא…</option>'+pl.map(p=>`<option value="${esc(p.id)}">${esc(p.snippet.title)} (${p.contentDetails.itemCount})</option>`).join('');sel.hidden=false;}catch(e){if(e)toast('שגיאה: '+(e.message||e));}};
+async function importPlaylist(id,key){const items=await pageAll('playlistItems',{playlistId:id,part:'contentDetails',maxResults:50},key);const vids=await details(items.map(i=>i.contentDetails.videoId),key);const n=upsert(vids);toast(`יובאו ${n} סרטונים חדשים`);renderLib();}
+$('#ytListSel').onchange=e=>{if(e.target.value)importPlaylist(e.target.value).catch(x=>toast('שגיאה: '+x.message));};
+$('#plImport').onclick=()=>{const m=/[?&]list=([A-Za-z0-9_-]+)/.exec($('#plUrl').value)||[0,$('#plUrl').value.trim()];const key=$('#apiKey').value.trim();
+ if(!m[1]||!key)return toast('צריך קישור לפלייליסט ו-API key');importPlaylist(m[1],key).catch(x=>toast('שגיאה: '+x.message));};
+
+/* player + edit dialogs */
+const dlg=$('#dlg');$('#dlgClose').onclick=()=>dlg.close();dlg.addEventListener('close',()=>{$('#dlgBody').innerHTML='';});
+function openPlayer(id){const v=byId(id)||{id,title:'סרטון'};if(byId(id)){v.plays=(v.plays||0)+1;v.last=Date.now();save();}
+ $('#dlgTitle').textContent=v.title;
+ $('#dlgBody').innerHTML=`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?autoplay=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title)}"></iframe></div>
+ <div class="frow" style="justify-content:space-between"><span>דירוג: <span class="stars" id="plStars">${[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n<=(v.rating||0)?'on':''}">★</button>`).join('')}</span></span>
+ <a class="btn sm" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">פתיחה ביוטיוב</a></div>`;
+ $('#plStars').onclick=e=>{const b=e.target.closest('button');if(!b||!byId(id))return;v.rating=+b.dataset.n;save();$('#plStars').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=v.rating));renderLib();};
+ dlg.showModal();}
+function openEdit(id){const v=byId(id);const g=v.tags||{states:[],needs:[],paths:[]};$('#dlgTitle').textContent='תיוג: '+v.title;
+ const grp=(lbl,arr,k)=>`<div><b>${lbl}</b><div class="checks">${arr.filter(x=>x[0]!==6).map(x=>`<label><input type="checkbox" data-k="${k}" value="${x[0]}" ${(g[k]||[]).includes(x[0])?'checked':''}>${x[1]} ${esc(x[2])}</label>`).join('')}</div></div>`;
+ $('#dlgBody').innerHTML=grp('מתאים למצב',STATES,'states')+grp('עונה על הצורך',NEEDS,'needs')+grp('נתיב',PATHS,'paths')+
+ `<label><b>אורך בדקות</b> <input type="text" id="edDur" inputmode="numeric" value="${v.dur?Math.round(v.dur/60):''}" style="max-width:8em"></label><label><b>הערות</b><textarea id="edNotes">${esc(v.notes||'')}</textarea></label><div class="frow"><button class="btn pri" id="edSave">שמירה</button><button class="btn" id="edAuto">תיוג אוטומטי מחדש</button></div>`;
+ $('#edSave').onclick=()=>{const t={states:[],needs:[],paths:[]};$('#dlgBody').querySelectorAll('input[type=checkbox]:checked').forEach(c=>t[c.dataset.k].push(+c.value));v.tags=t;
+  const d=parseFloat($('#edDur').value);v.dur=d>0?Math.round(d*60):v.dur;v.notes=$('#edNotes').value;save();dlg.close();renderLib();toast('התיוג נשמר');};
+ $('#edAuto').onclick=()=>{autoTag(v);save();openEdit(id);};dlg.showModal();}
+
+/* backup */
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=new Date().toISOString().slice(0,10)+'_אור_גיבוי.json';a.click();};
+$('#importBackup').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.videos))throw 0;const n=upsert(j.videos);
+ j.videos.forEach(o=>{const v=byId(o.id);if(v&&o.tags)Object.assign(v,{tags:o.tags,rating:o.rating||v.rating,notes:o.notes||v.notes,plays:Math.max(o.plays||0,v.plays||0)});});
+ const ts=new Set(S.sessions.map(s=>s.t));(j.sessions||[]).forEach(s=>!ts.has(s.t)&&S.sessions.push(s));S.sessions.sort((a,b)=>b.t-a.t);
+ const tj=new Set(S.journal.map(s=>s.t));(j.journal||[]).forEach(s=>!tj.has(s.t)&&S.journal.push(s));S.journal.sort((a,b)=>b.t-a.t);save();renderLib();renderMemory();toast(`שוחזר: ${n} סרטונים חדשים, מסעות ויומן`);}catch(x){toast('הקובץ אינו גיבוי תקין');}e.target.value='';};
+
+/* profile */
+function renderProf(){const s=S.sessions;const avg=s.length?(s.reduce((t,x)=>t+x.rating,0)/s.length).toFixed(1):'–';
+ const cnt=(k,arr)=>{const c={};s.forEach(x=>c[x[k]]=(c[x[k]]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return top?arr[top[0]-1][1]+' '+arr[top[0]-1][2]:'–';};
+ $('#kpis').innerHTML=[[s.length,'מסעות'],[avg,'דירוג ממוצע'],[S.videos.length,'סרטונים בספרייה'],[S.journal.length,'רשומות יומן']].map(x=>`<div class="kpi"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')+
+  `<div class="kpi"><b style="font-size:20px">${esc(cnt('path',PATHS))}</b>נתיב מועדף</div><div class="kpi"><b style="font-size:20px">${esc(cnt('time',TIMES))}</b>משך שכיח</div>`;
+ const eff={};s.filter(x=>x.rating>=4).forEach(x=>{const k=x.pr+'|'+x.state;eff[k]=eff[k]||{pr:x.pr,state:x.state,n:0,sum:0};eff[k].n++;eff[k].sum+=x.rating;});
+ $('#effective').innerHTML=Object.values(eff).sort((a,b)=>b.sum-a.sum).map(e=>`<div class="li">${STATES[e.state-1][1]} ${esc(STATES[e.state-1][2])} ← <b>${esc(PR[e.pr]?.n||e.pr)}</b> <span class="muted">(${e.n} פעמים, ממוצע ${(e.sum/e.n).toFixed(1)})</span></div>`).join('')||'<p class="muted">אחרי שתדרג/י תרגול ב-4 או 5 כוכבים, הוא יופיע כאן ואור יציע אותו שוב במצב דומה.</p>';
+ $('#journalList').innerHTML=S.journal.slice(0,30).map(j=>`<div class="li"><div class="muted">${dateHe(j.t)}</div>${esc(j.text)}</div>`).join('')||'<p class="muted">הקלד/י "יומן" בשיחה כדי לכתוב.</p>';
+ $('#history').innerHTML=s.slice(0,30).map(x=>`<div class="li"><span class="muted">${dateHe(x.t)}</span> · ${STATES[x.state-1][1]} ${NEEDS[(x.need||6)-1][1]} ${PATHS[(x.path||6)-1][1]} ← ${esc(PR[x.pr]?.n||'')} ${'⭐'.repeat(x.rating)}${x.note?`<div class="muted">"${esc(x.note)}"</div>`:''}</div>`).join('')||'<p class="muted">עדיין אין מסעות.</p>';
+ $('#setAuto').checked=!!S.settings.auto;}
+$('#setAuto').onchange=e=>{S.settings.auto=e.target.checked;save();};
+$('#resetDisc').onclick=()=>{S.lastDisc=0;save();toast('ההצהרה תוצג בפתיחת השיחה הבאה');};
+$('#wipe').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='זה ימחק ספרייה, מסעות ויומן. לחץ/י שוב לאישור';return;}
+ try{localStorage.removeItem(KEY);}catch(x){}location.reload();};
+
+/* boot */
+renderMemory();start(true);
+}
+</script>
+</body>
+</html>
