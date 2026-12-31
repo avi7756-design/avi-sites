@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="קישורים חשובים">
+<title>אתרים וקישורים חשובים 1.0.0</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dfe3ec;--accent:#2563eb;--accent2:#7c3aed;--ok:#067647;--danger:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#10131c;--card:#1b2030;--text:#f2f4f8;--muted:#a6adbb;--line:#30384d;--accent:#6ea8fe;--accent2:#b79cff}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{padding:22px 18px 8px;max-width:760px;margin:auto}h1{font-size:30px;margin:0 0 6px}.sub{color:var(--muted);font-size:17px;line-height:1.5}
+main{max-width:760px;margin:auto;padding:12px 16px 110px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;cursor:pointer}.big{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 14px;font-size:22px;font-weight:700;color:var(--text);min-height:112px}
+.big span{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:8px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:21px}.meta{color:var(--muted);font-size:15px;line-height:1.5}.summary{font-size:17px;line-height:1.65;margin:10px 0}.note{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;line-height:1.6;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;background:var(--accent);color:#fff;text-decoration:none;display:inline-block}
+.btn.secondary{background:var(--card);color:var(--text);border:1px solid var(--line)}.btn.danger{background:var(--danger);color:#fff}
+input,select,textarea{width:100%;font:inherit;font-size:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);margin:8px 0}
+.stars button{background:none;border:0;font-size:30px;padding:2px;color:#f5a623}.stars button.off{color:var(--line)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--text);font-size:16px;font-weight:700;padding:10px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;color:var(--muted)}
+#undo{position:fixed;top:12px;left:16px;right:16px;z-index:9;background:var(--text);color:var(--bg);border-radius:16px;padding:14px;display:none;justify-content:space-between;align-items:center;font-size:17px}
+#undo button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.hidden{display:none}.cat{width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:10px 0;color:var(--text);font-size:20px;font-weight:700}
+.cat span{float:left;color:var(--muted);font-size:16px}
+</style>
+</head>
+<body>
+<div id="undo"><span>נמחק. אפשר לבטל.</span><button onclick="undoDelete()">ביטול מחיקה</button></div>
+<header>
+<h1>אתרים וקישורים חשובים</h1>
+<div class="sub">גרסה 1.0.0 · 31.12.2026 · <span id="count"></span> כישורים, בלי כפילות</div>
+</header>
+<main id="app"></main>
+<nav>
+<button onclick="showHome()">בית</button>
+<button onclick="showCategories()">קטגוריות</button>
+<button onclick="showSyllabus()">סילבוס</button>
+<button onclick="showSearch()">חיפוש</button>
+<button onclick="showAdd()">הוסף כישור</button>
+</nav>
+<script>
+const CATEGORIES=["בינה מלאכותית וקלוד","חיבורים ורשתות","שיווק, קידום ובניית עסק","ניהול משימות וסיכום פגישות","סאונד, תמונות, צילום וענן","סרטים וסדר","חידושים בגוגל ובמטא","בורסה וטרייד","קניות ואייפון","מזון ובישול","רטיבות ואיטום","ציוד בילוש ושליטה בטלפון","חשמל","מתורגמן","אחר"];
+const SEED=[
+[1,"קלוד קוד חידושים","רועי שביט | מרעיון למוצר עם AI","בינה מלאכותית וקלוד","partial","סרטון על שני פיצ'רים חדשים. בתיאור לא כתוב אילו פיצ'רים - צריך לפתוח את הסרטון כדי לראות.","","https://vt.tiktok.com/ZSbtMtVsR/"],
+[2,"ציוד בילוש","נח חרזי | יבואן מכשירי ריגול","ציוד בילוש ושליטה בטלפון","opened","מצלמה נסתרת בתוך מפצל חשמל: שידור לטלפון, התראות תנועה, איכות צילום גבוהה והאזנה.","","https://vt.tiktok.com/ZSbtMTY5E/"],
+[3,"ציוד בילוש","נח חרזי | יבואן מכשירי ריגול","ציוד בילוש ושליטה בטלפון","opened","מכשיר האזנה והקלטה קטן ומקצועי ששולח את ההקלטות לטלפון בזמן אמת, ויכול לשמוע למרחקים גדולים.","","https://vt.tiktok.com/ZSb3V2W4T/"],
+[4,"קניה איפון 18 אילת","אוריפון אילת","קניות ואייפון","partial","סרטון של אוריפון אילת על iPhone 18 Pro, יבואן רשמי. אין מחיר בתיאור - צריך לפתוח.","","https://vt.tiktok.com/ZSbtrT5x1/"],
+[5,"קניה איפון 18 אילת","מחסני חשמל","קניות ואייפון","opened","מחסני חשמל מפרסמים מוצרי אפל במחירים נמוכים. אין מחיר מדויק בתיאור.","","https://vt.tiktok.com/ZSbvYP1bH/"],
+[6,"קניה איפון 18 אילת","Allmobile.co.il","קניות ואייפון","opened","אולמובייל באילת: iPhone 18 בכל הדגמים, אפשר לשריין על ידי תגובה עם הדגם הרצוי.","","https://vt.tiktok.com/ZSbtTnseH/"],
+[7,"קניה איפון 18 אילת","אוריפון אילת","קניות ואייפון","partial","סרטון של אוריפון אילת על iPhone 18 Pro Max, יבואן רשמי. אין מחיר בתיאור - צריך לפתוח.","","https://vt.tiktok.com/ZSbthxw69/"],
+[8,"טיפים למזון","המטבח של גרהם","מזון ובישול","partial","סרטון בישול של המטבח של גרהם. בתיאור רק בקשה להגיב \"מתכון\" - לא כתוב מה המנה, צריך לפתוח.","","https://vt.tiktok.com/ZSbth5Kcq/"],
+[9,"חיבור חשוב לגרוק","Automator-il","חיבורים ורשתות","opened","איך לתת לסוכני גרוק בוט להשתמש במנוי הקלוד קוד: פותחים טרמינל במחשב של הסוכן, מריצים קלוד קוד ומוודאים חיבור למנוי. אפשר גם מהטלפון באפליקציית גרוק. ההתקנה כשתיים דקות.","","https://vt.tiktok.com/ZSbv2jJs6/"],
+[10,"שיווק","שיווק דיגיטלי | שלו יפרח","שיווק, קידום ובניית עסק","opened","לא למכור שעות, למכור סיסטם: בוחרים עסק קטן, בונים לו עם קלוד מערכת תוכן לחודש (פוסטים, רילס, כיתובים), מציעים בתשלום חודשי ועוברים לעסק הבא עם אותו סיסטם.","","https://vt.tiktok.com/ZSbTwsqMN/"],
+[11,"חיבור איסטגרם","Ofir AI בינה מלאכותית","חיבורים ורשתות","opened","חיבור קלוד קוד לאינסטגרם ולעוד מאות אפליקציות באמצעות Composio, בכמה צעדים פשוטים: מענה להודעות, ניתוח ביצועים ותהליכים אוטומטיים סביב החשבון.","","https://www.facebook.com/share/r/14mzgJm8Hsj/?mibextid=wwXIfr"],
+[12,"רטיבות","לוריא | שפכטל ועוד","רטיבות ואיטום","opened","רטיבות שמטפסת מהרצפה לקיר (עלייה קפילרית) - הפתרון בסרטון: דריילוק 10.","פרטים ששלחת, מחירים נבדקו 15.10.2026 (לא עדכני בלי בדיקה חדשה):\n• DRYLOK Original, בישראל \"דריילוק 10 - צבע איטום נגד רטיבות\": פחית 3.78 ליטר לבן 449 ש\"ח + משלוח 29 = סך 478 ש\"ח ב-Best4Home, עד 7 ימי עסקים, לבירור מלאי 058-5999567.\n• DRYLOK Fast Plug (\"קוויקי\") 1.8 ק\"ג, 89 ש\"ח בשזר, איסוף משדרות ההסתדרות 182 חיפה: לעצירת נזילות פעילות וסתימת חורים וסדקים, גם חיבורי קיר ותקרה. זה החומר הראשון להציג לאיש האיטום.\n• סיקה מונופלג 2 ק\"ג, 45 ש\"ח בהום טכני (לבדוק מלאי): חלופה מקצועית, צריך אישור טכני ליישום בתקרה.\nאין צורך לקנות את שניהם - בעל המקצוע יבחר לפני הרכישה. המונופלג דורש הכנת פתח בעומק משמעותי ואינו למריחה עצמאית פשוטה.","https://vt.tiktok.com/ZSg8ekm44/"],
+[13,"בניית עסק","Eliron Giny | AI וטכנולוגיה","שיווק, קידום ובניית עסק","opened","נתן לגרוק בוט 1,000 ש\"ח לבנות עסק ב-30 יום: ביום הראשון קבע חוקים, גייס סוכני מחקר, אסף 2,456 ביקורות, מיפה מתחרים ודירג מודלי הכנסה. עדיין אין משתמשים ואין הכנסות.","","https://vt.tiktok.com/ZSgLQmuUt/"],
+[14,"ניהול משימות","Ofir AI","ניהול משימות וסיכום פגישות","opened","שים לב: התיאור לא על ניהול משימות אלא על חמישה דברים שאפשר לבנות בקלוד קוד בסוף שבוע אחד.","","https://vt.tiktok.com/ZSg2EuCR6/"],
+[15,"ChatGPT","בר שאלתיאל","בינה מלאכותית וקלוד","opened","למידה עם ChatGPT: להפוך חומר ארוך למפה, פתקים קצרים או תרשים שלב-שלב. הצ'אט מקצר את העיבוד אבל הלמידה נשארת שלך - לבדוק עובדות. בתגובות \"ללמוד\" מקבלים מדריך עם 100 פקודות.","","https://vt.tiktok.com/ZSgMAAKvw/"],
+[16,"סקילים של קלוד","amichai.ai","בינה מלאכותית וקלוד","opened","כל הלינקים לסקילים של קלוד נמצאים בלינק שבביו של היוצר. אפשר גם להגיב על הפוסט באינסטגרם ולקבל בפרטי.","","https://vt.tiktok.com/ZSgrLjwep/"],
+[17,"שליטה טלפון","Ofir AI בינה מלאכותית","ציוד בילוש ושליטה בטלפון","partial","נפתח חלקית: נראתה רק הכותרת של היוצר, בלי תיאור. לפי התווית שלך זה על שליטה בטלפון - צריך לפתוח כדי לראות מה בדיוק.","","https://www.facebook.com/share/r/1DNrQu4Z8h/?mibextid=wwXIfr"],
+[18,"סקיל בורסה טרייד","ערן גולדנברג","בורסה וטרייד","partial","בתיאור כתוב רק \"המשך הניסוי באינסטגרם!\" - לא רואים מהתיאור שזה על בורסה וטרייד. צריך לפתוח את הסרטון.","","https://vt.tiktok.com/ZSgWj9Exg/"],
+[19,"סאונד","amichai.ai","סאונד, תמונות, צילום וענן","opened","שים לב: התיאור על מדריך כלים ולייב חינמי ליצירת סרטונים עם קלוד (הלינק בביו), לא במפורש על סאונד.","","https://vt.tiktok.com/ZSpdVXv8k/"],
+[20,"תמונות","בר שאלתיאל","סאונד, תמונות, צילום וענן","opened","חמישה קיצורי הנחיה ליצירת תמונות ב-ChatGPT: /actionfigure לבובת פעולה, /statue לפסל מוזיאון, /timetravel למסע בזמן, /royal לדיוקן מלכותי, /productshot לתמונת מוצר. אלה קיצורי הנחיה, לא פקודות רשמיות.","","https://vt.tiktok.com/ZSpdq1GBK/"],
+[21,"חיבורים לקלוד","amichai.ai","חיבורים ורשתות","opened","פרומפט להתקנת הקונקטורים של קלוד יחד עם מדריך חינמי - הלינק בראש העמוד של היוצר.","","https://vt.tiktok.com/ZSp2oGdaN/"],
+[22,"בישול","Shahar Or","מזון ובישול","opened","מתכון: חזה עוף ושעועית ירוקה בנינג'ה. 350 גרם חזה עוף בקוביות, חופן שעועית ירוקה קפואה, כפית סילאן, כף רוטב סויה, חצי כפית אבקת שום. מערבבים ומכניסים לנינג'ה על אייר פריי, 220 מעלות, 8 דקות.","","https://www.facebook.com/share/r/16LSLuNAKoS/?mibextid=wwXIfr"],
+[23,"סרטים","קורן דור שיווק דיגיטלי ai","סרטים וסדר","partial","עריכת סרטונים עם הצ'אט. התיאור קצר ולא מפרט איך - צריך לפתוח.","","https://vt.tiktok.com/ZSphFrSb4/"],
+[24,"טיפים לקלוד לכתיבת פרונט","Eliran | AI לעבוד חכם עם","בינה מלאכותית וקלוד","opened","קלוד נותן תשובות בינוניות? שלושה טיפים לשיפור התשובות, עם דגש על קלוד קוד.","","https://vt.tiktok.com/ZSpBoGdDb/"],
+[25,"סדר","בר שאלתיאל","סרטים וסדר","opened","שלושה דברים ש-ChatGPT ו-Claude Code עושים במקומך, כל אחד עם פרומפט אחד: מסדרים אלפי תמונות, מנקים את תיקיית ההורדות ומסכמים קבוצות וואטסאפ.","","https://vt.tiktok.com/ZSpbUfoHJ/"],
+[26,"תמונות / צילום","liyakenan","סאונד, תמונות, צילום וענן","opened","שבעה קודי תמונה ל-ChatGPT: /rotation blur, /high angle, /through object, /motion trail, /aesthetic doodle art, /remove crowd, /fix low light. כל 50 האפקטים באתר klaigen.com.","אותו סרטון נשלח פעמיים, בתוויות \"תמונות\" ו\"צילום\" - נשמר פעם אחת בלבד. הקישור השני ששלחת: https://vt.tiktok.com/ZSGHajNfF/","https://vt.tiktok.com/ZSscyWxc4/"],
+[27,"בענן","Eliron Giny | AI וטכנולוגיה","סאונד, תמונות, צילום וענן","opened","סביבת עבודה בענן בקלוד קוד ובקודקס: חצי שעה התקנה בכל כלי, ומאז לא צריך לחכות להיות ליד מחשב - עובדים מכל מקום.","","https://vt.tiktok.com/ZSGMxgocu/"],
+[28,"שיווק וקידום עם קלוד","evyatar_ayash","שיווק, קידום ובניית עסק","partial","הקישור נפתח אבל אין לו תיאור בכלל, לכן אין תמצית. לפי התווית שלך זה שיווק וקידום עם קלוד - צריך לפתוח את הסרטון.","","https://vt.tiktok.com/ZSGHumMea/"],
+[29,"מוצר רעיון עסקי הקמת עסק","Peleg Dror","שיווק, קידום ובניית עסק","opened","בודקים רעיון עסקי על 100 קונים מדומים לפני שמוציאים שקל: 11 סקילים חינמיים לקלוד קוד - דירקטוריון, מתחרים, פאנל לקוחות, מחיר ותוכנית עסקית. הקונים מדומים, החלטות גדולות בודקים מול אנשים אמיתיים.","","https://vt.tiktok.com/ZSGH7HAVv/"],
+[30,"חשמל","Yossi Rubinstein","חשמל","opened","חשבון החשמל מגיע משני גופים: את הכבלים תמיד תחזיק חברת החשמל, אבל את הספק שגובה אפשר להחליף לספק פרטי שמוכר אותו חשמל בזול יותר. מעבר בפחות מדקה, בודקים חיסכון ב-shamze.com.","","https://vt.tiktok.com/ZSGHEo3M1/"],
+[31,"מתורגמן","PashooTech","מתורגמן","opened","ChatGPT כמתורגמן בחינם בחו\"ל: פותחים שיחה קולית, אומרים \"תהיה המתורגמן שלי, אני מדבר עברית והחבר ספרדית\", מדברים רגיל והוא מתרגם בקול לשני הכיוונים. בסוף הכול כתוב בצ'אט.","","https://vt.tiktok.com/ZSGQubFSg/"],
+[32,"סיכום פגישות","הדס | בינה מלאכותית לעסקים","ניהול משימות וסיכום פגישות","partial","בתיאור רק האשטגים: Genspark, AI, סיכום. כנראה סיכום פגישות עם Genspark, אבל לא כתוב יותר - צריך לפתוח.","","https://vt.tiktok.com/ZSGQ9QUN4/"],
+[33,"Mus. מטא","amichai.ai","חידושים בגוגל ובמטא","opened","מיוז, הסוכן החדש של מטא: מתחבר לוואטסאפ, אינסטגרם, פייסבוק ומנהל המודעות, ולא רק מושך מידע אלא מנהל אותם. דוגמאות: ספר מתכונים מסרטונים שמורים, מעבר על מודעות, מכירת אופניים במרקטפלייס.","","https://vt.tiktok.com/ZSGXsbaDP/"],
+[34,"פיצרים לקלוד","Eliron Giny | AI וטכנולוגיה","בינה מלאכותית וקלוד","opened","קלוד הוציאו פיצ'רים של קול בתגובה ל-skydive של OpenAI. הפיצ'ר quick write זמין בתוכניות free, pro, max ו-ultra.","","https://vt.tiktok.com/ZSGbsThe4/"],
+[35,"חידושים בגוגל","Tal Rotter","חידושים בגוגל ובמטא","opened","גוגל הוציאו 15 כלי AI בחינם, ורוב האנשים לא מכירים אותם. בתיאור לא כתוב אילו כלים - צריך לפתוח.","","https://vt.tiktok.com/YSJ2LpQd1j/"]
+].map(a=>({id:a[0],label:a[1],author:a[2],category:a[3],status:a[4],summary:a[5],note:a[6],url:a[7],stars:0,done:false,deleted:false}));
+let state;
+try{state=JSON.parse(localStorage.getItem("avi-links-1.0.0")||"null")}catch(e){state=null}
+if(!state||!Array.isArray(state.links))state={links:SEED,lastBackup:null};
+let lastDeleted=null,currentView=showHome;
+function save(){try{localStorage.setItem("avi-links-1.0.0",JSON.stringify(state))}catch(e){}document.getElementById("count").textContent=active().length}
+function active(){return state.links.filter(x=>!x.deleted)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function stars(x){let h='<div class="stars" aria-label="דירוג כוכבים">';for(let i=1;i<=5;i++)h+=`<button class="${i<=x.stars?"":"off"}" onclick="rate(${x.id},${i})">★</button>`;return h+"</div>"}
+function card(x){return `<article class="card"><h3>${esc(x.label)}</h3><div class="meta">${esc(x.author)} · ${esc(x.category)} · ${x.status==="partial"?"נפתח חלקית":"נפתח"}${x.done?" · נלמד ✓":""}</div><p class="summary">${esc(x.summary)}</p>${x.note?`<div class="note">${esc(x.note)}</div>`:""}${stars(x)}<div class="row"><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">פתח קישור</a><button class="btn secondary" onclick="toggleDone(${x.id})">${x.done?"בטל נלמד":"סמן נלמד"}</button><button class="btn secondary" onclick="shareLink(${x.id})">שתף בוואטסאפ</button><button class="btn danger" onclick="deleteLink(${x.id})">מחק</button></div></article>`}
+function list(items,title,extra=""){currentView=()=>list(items,title,extra);document.getElementById("app").innerHTML=`<h2>${esc(title)}</h2>${extra}${items.length?items.map(card).join(""):'<div class="card">אין כאן כישורים עדיין.</div>'}<button class="btn secondary" onclick="showHome()">חזרה לבית</button>`;save()}
+function showHome(){currentView=showHome;document.getElementById("app").innerHTML=`<div class="grid">
+<button class="big" onclick="showCategories()">קטגוריות<span>כל הנושאים עם מספרים</span></button>
+<button class="big" onclick="showSyllabus()">סילבוס<span>מה ללמוד קודם, לפי סדר</span></button>
+<button class="big" onclick="showSearch()">חיפוש<span>לפי נושא וחלקי מילה</span></button>
+<button class="big" onclick="showAdd()">הוסף כישור<span>הצעה אוטומטית ואישור בלחיצה</span></button></div>
+<div class="card"><h3>עוד</h3><p class="summary">גיבוי אחרון: ${state.lastBackup?esc(state.lastBackup):"טרם נרשם"}</p><div class="row"><button class="btn secondary" onclick="backup()">הורד גיבוי</button><label class="btn secondary">שחזר גיבוי<input class="hidden" type="file" accept=".json,application/json" onchange="restoreBackup(this)"></label><button class="btn secondary" onclick="showTrash()">סל מחזור (${state.links.filter(x=>x.deleted).length})</button></div>
+<p class="meta">בכנות על הציבורי: זה ייצוא סטטי. שרת ומסד משותף לא עוברים לכאן; הם ממשיכים במרחב הפרטי. כאן הכוכבים, הנלמד, המחוקים והכישורים שתוסיף נשמרים במכשיר בלבד ונכנסים לגיבוי. אל תמחק נתוני Safari בלי גיבוי.</p></div>`;save()}
+function showCategories(){currentView=showCategories;const a=active();document.getElementById("app").innerHTML="<h2>קטגוריות</h2>"+CATEGORIES.map(c=>{const n=a.filter(x=>x.category===c).length;return n?`<button class="cat" onclick="showCategory('${esc(c)}')">${esc(c)}<span>${n}</span></button>`:""}).join("")+'<button class="btn secondary" onclick="showHome()">חזרה לבית</button>';save()}
+function showCategory(c){list(active().filter(x=>x.category===c),c)}
+function showSyllabus(){const order=CATEGORIES;const items=[...active()].sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category)||b.stars-a.stars||a.id-b.id);list(items,"סילבוס - מה ללמוד קודם",'<div class="card">הסדר לפי קטגוריה, ואז לפי הכוכבים שנתת. סמן "נלמד" כשסיימת.</div>')}
+function showSearch(){currentView=showSearch;document.getElementById("app").innerHTML=`<h2>חיפוש לפי נושא</h2><input id="q" placeholder="למשל: קלוד, תמונ, רטיבות" oninput="doSearch()"><div id="results"></div><button class="btn secondary" onclick="showHome()">חזרה לבית</button>`;doSearch();save()}
+function doSearch(){const q=(document.getElementById("q").value||"").trim();const items=q?active().filter(x=>(x.label+" "+x.author+" "+x.category+" "+x.summary+" "+x.note).includes(q)):active();document.getElementById("results").innerHTML=items.length?items.map(card).join(""):'<div class="card">לא נמצא. נסה חלק מילה אחר, או הוסף כישור חדש.</div>'}
+function suggest(text){const t=text.toLowerCase();const rules=[["קלוד","בינה מלאכותית וקלוד"],["chatgpt","בינה מלאכותית וקלוד"],["אינסטגרם","חיבורים ורשתות"],["גרוק","חיבורים ורשתות"],["שיווק","שיווק, קידום ובניית עסק"],["עסק","שיווק, קידום ובניית עסק"],["משימות","ניהול משימות וסיכום פגישות"],["פגישות","ניהול משימות וסיכום פגישות"],["תמונ","סאונד, תמונות, צילום וענן"],["צילום","סאונד, תמונות, צילום וענן"],["סאונד","סאונד, תמונות, צילום וענן"],["ענן","סאונד, תמונות, צילום וענן"],["סרט","סרטים וסדר"],["גוגל","חידושים בגוגל ובמטא"],["מטא","חידושים בגוגל ובמטא"],["בורסה","בורסה וטרייד"],["טרייד","בורסה וטרייד"],["אייפון","קניות ואייפון"],["איפון","קניות ואייפון"],["בישול","מזון ובישול"],["מזון","מזון ובישול"],["רטיבות","רטיבות ואיטום"],["איטום","רטיבות ואיטום"],["בילוש","ציוד בילוש ושליטה בטלפון"],["טלפון","ציוד בילוש ושליטה בטלפון"],["חשמל","חשמל"],["מתורגמן","מתורגמן"],["תרגום","מתורגמן"]];for(const[k,c]of rules)if(t.includes(k))return{category:c,reason:"זוהתה המילה \""+k+"\""};return{category:"אחר",reason:"לא בטוח, בחר קטגוריה"}}
+function showAdd(){currentView=showAdd;document.getElementById("app").innerHTML=`<h2>הוסף כישור</h2><div class="card"><label>קישור<input id="newUrl" inputmode="url" placeholder="הדבק קישור כאן"></label><label>שם הכישור<input id="newLabel" placeholder="למשל: סקילים של קלוד"></label><label>תקציר קצר<textarea id="newSummary" rows="3" placeholder="מה יש בקישור, במילים שלך"></textarea></label><div id="proposal"></div><button class="btn" onclick="propose()">הצע קטגוריה ודירוג</button> <button class="btn secondary" onclick="showHome()">חזרה לבית</button></div>`;save()}
+function propose(){const url=document.getElementById("newUrl").value.trim(),label=document.getElementById("newLabel").value.trim(),summary=document.getElementById("newSummary").value.trim();const box=document.getElementById("proposal");
+if(!url){box.innerHTML='<p class="summary">צריך קישור קודם.</p>';return}
+const dup=state.links.find(x=>x.url===url);if(dup){box.innerHTML=`<p class="summary">הקישור הזה כבר קיים, לא נוסף שוב: ${esc(dup.label)}</p><a class="btn" href="${esc(dup.url)}" target="_blank" rel="noopener">פתח את הקיים</a>`;return}
+const s=suggest(label+" "+summary+" "+url);
+box.innerHTML=`<p class="summary">הצעה: <b>${esc(s.category)}</b>, 4 כוכבים. סיבה: ${esc(s.reason)}. אפשר לשנות לפני שמירה.</p><label>קטגוריה<select id="newCategory">${CATEGORIES.map(c=>`<option ${c===s.category?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label>כוכבים<select id="newStars">${[5,4,3,2,1,0].map(n=>`<option ${n===4?"selected":""}>${n}</option>`).join("")}</select></label><button class="btn" onclick="addLink()">אשר ושמור בלחיצה</button>`}
+function addLink(){const url=document.getElementById("newUrl").value.trim();if(state.links.some(x=>x.url===url)){propose();return}
+const item={id:Math.max(0,...state.links.map(x=>x.id))+1,label:document.getElementById("newLabel").value.trim()||"כישור חדש",author:"הוספת בעצמך",category:document.getElementById("newCategory").value,status:"partial",summary:document.getElementById("newSummary").value.trim()||"טרם נפתח - הוסף תקציר אחרי פתיחה.",note:"",url,stars:Number(document.getElementById("newStars").value),done:false,deleted:false};
+state.links.push(item);save();showCategory(item.category)}
+function rate(id,n){const x=state.links.find(y=>y.id===id);x.stars=n;save();currentView()}
+function toggleDone(id){const x=state.links.find(y=>y.id===id);x.done=!x.done;save();currentView()}
+function deleteLink(id){const x=state.links.find(y=>y.id===id);if(!confirm("למחוק את \""+x.label+"\"? אפשר לבטל מיד או לשחזר מסל המחזור."))return;x.deleted=true;lastDeleted=id;save();document.getElementById("undo").style.display="flex";setTimeout(()=>document.getElementById("undo").style.display="none",12000);currentView()}
+function undoDelete(){if(lastDeleted){state.links.find(y=>y.id===lastDeleted).deleted=false;lastDeleted=null;save()}document.getElementById("undo").style.display="none";currentView()}
+function showTrash(){const items=state.links.filter(x=>x.deleted);currentView=showTrash;document.getElementById("app").innerHTML="<h2>סל מחזור</h2>"+(items.length?items.map(x=>`<div class="card"><h3>${esc(x.label)}</h3><div class="row"><button class="btn" onclick="restoreLink(${x.id})">שחזר</button><button class="btn danger" onclick="purgeLink(${x.id})">מחק לצמיתות</button></div></div>`).join(""):'<div class="card">הסל ריק.</div>')+'<button class="btn secondary" onclick="showHome()">חזרה לבית</button>';save()}
+function restoreLink(id){state.links.find(y=>y.id===id).deleted=false;save();showTrash()}
+function purgeLink(id){if(!confirm("למחוק לצמיתות? אי אפשר לשחזר."))return;state.links=state.links.filter(y=>y.id!==id);save();showTrash()}
+function shareLink(id){const x=state.links.find(y=>y.id===id);location.href="https://wa.me/?text="+encodeURIComponent(x.label+"\n"+x.summary+"\n"+x.url)}
+function backup(){state.lastBackup=new Date().toLocaleString("he-IL");save();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="avi-links-backup.json";a.click();showHome()}
+function restoreBackup(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);const incoming=data.links||data;let added=0;for(const x of incoming){if(x&&x.url&&!state.links.some(y=>y.url===x.url)){state.links.push({...x,id:Math.max(0,...state.links.map(y=>y.id))+1,deleted:false});added++}}save();alert("שוחזר בלי כפילות. נוספו "+added+" כישורים חסרים.");showHome()}catch(e){alert("הקובץ לא נקרא כגיבוי תקין.")}})}
+showHome();
+</script>
+</body>
+</html>
