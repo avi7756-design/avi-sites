@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#5b4bd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="מוטיבציה והשראה">
+<link rel="icon" href="data:,">
+<title>מוטיבציה והשראה 1.1.0 · 31.12.2026 · 08:11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef0fa;--surface:#fff;--surface-alt:#e3e6f7;--text:#1b2340;--dim:#5b6285;--border:#d5d9ef;--accent:#5b4bd6;--on-accent:#fff;--gold:#d99a16;--heart:#d6336c;--danger:#c92a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#12142b;--surface:#1d2042;--surface-alt:#262a52;--text:#f2f3ff;--dim:#aab0d6;--border:#343a6e;--accent:#8b7cf0;--on-accent:#14122e;--gold:#f2b33d;--heart:#ff7aa8;--danger:#ff8787}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+main{max-width:768px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:30px;font-weight:900;margin:24px 0 4px}
+h2{font-size:20px;font-weight:800;margin:0}
+.dim{color:var(--dim)} .small{font-size:14px}
+.card{background:var(--surface);border-radius:24px;padding:16px;box-shadow:0 1px 3px rgba(20,20,60,.08);margin-top:16px}
+.giant{width:100%;background:var(--accent);color:var(--on-accent);border-radius:24px;padding:20px;font-size:26px;font-weight:900;box-shadow:0 8px 20px rgba(91,75,214,.35);margin-top:20px}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.entry{background:var(--surface);border-radius:24px;padding:20px 12px;font-size:18px;font-weight:800;box-shadow:0 1px 3px rgba(20,20,60,.08)}
+input[type=text],input[type=search],select{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:16px;padding:14px 16px;font-size:18px}
+.card input[type=text]{margin-top:12px}
+.btn{width:100%;background:var(--accent);color:var(--on-accent);border-radius:16px;padding:14px;font-size:18px;font-weight:800;margin-top:12px}
+.btn-alt{background:var(--surface-alt);color:var(--text)}
+.back{margin-top:16px;background:var(--surface);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;box-shadow:0 1px 3px rgba(20,20,60,.08)}
+.rowbtn{display:flex;width:100%;align-items:center;justify-content:space-between;background:var(--surface);border-radius:24px;padding:20px;font-size:18px;font-weight:800;box-shadow:0 1px 3px rgba(20,20,60,.08);margin-top:12px;text-align:right}
+.count{background:var(--surface-alt);border-radius:999px;padding:4px 12px;font-size:16px;font-weight:700}
+.vcard{background:var(--surface);border-radius:24px;padding:12px;box-shadow:0 1px 3px rgba(20,20,60,.08);margin-top:12px}
+.vflex{display:flex;gap:12px}
+.thumb{width:128px;height:96px;flex-shrink:0;border-radius:16px;object-fit:cover;background:var(--surface-alt)}
+.thumb-sm{width:112px;height:80px;flex-shrink:0;border-radius:16px;object-fit:cover;background:var(--surface-alt)}
+.vtitle{font-size:18px;font-weight:800;line-height:1.35;margin:0}
+.meta{font-size:14px;color:var(--dim);margin-top:4px}
+.why{font-size:14px;font-weight:700;color:var(--accent);margin-top:4px}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.stars{display:flex;align-items:center;gap:2px}
+.star{width:36px;height:40px;font-size:24px;line-height:1;color:var(--border);padding:0}
+.star.on{color:var(--gold)}
+.starlabel{font-size:14px;font-weight:700;color:var(--dim)}
+.actions{display:flex;align-items:center;gap:8px}
+.playbtn{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:800}
+.iconbtn{width:44px;height:44px;border-radius:999px;background:var(--surface-alt);font-size:20px;display:flex;align-items:center;justify-content:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+nav .grid{max-width:768px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;font-size:16px;font-weight:700;color:var(--dim)}
+nav button.active{color:var(--accent)}
+nav .ic{font-size:20px;line-height:1}
+.overlay{position:fixed;inset:0;z-index:40;overflow-y:auto;background:rgba(0,0,0,.7);padding:12px}
+.sheet{max-width:672px;margin:16px auto;background:var(--surface);border-radius:24px;padding:16px}
+.frame{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:16px;background:#000;margin-top:12px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.choice{background:var(--surface-alt);border-radius:16px;padding:16px 8px;font-size:16px;font-weight:800}
+.choice.sel{background:var(--accent);color:var(--on-accent)}
+.wa{display:flex;align-items:center;justify-content:center;background:#25d366;color:#07351a;border-radius:16px;padding:14px;font-size:18px;font-weight:800;text-decoration:none;min-height:44px}
+.bigbtn{border-radius:16px;padding:14px;font-size:18px;font-weight:800;background:var(--surface-alt)}
+.bigbtn.primary{background:var(--accent);color:var(--on-accent)}
+.bigbtn.danger{background:var(--danger);color:#fff}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;max-width:448px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--text);color:var(--bg);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700}
+.toast button{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:8px 16px;font-weight:700;flex-shrink:0}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);padding:16px}
+.modal .box{width:100%;max-width:448px;background:var(--surface);border-radius:24px;padding:20px}
+label.check{display:flex;align-items:center;gap:12px;background:var(--surface-alt);border-radius:16px;padding:14px 16px;font-size:18px;font-weight:700;margin-top:8px;cursor:pointer}
+label.check input{width:24px;height:24px;accent-color:#5b4bd6}
+a{color:var(--accent)}
+.hidden{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="ניווט ראשי"><div class="grid" id="nav"></div></nav>
+<div id="layer"></div>
+<script>
+"use strict";
+const VERSION="1.1.0", BUILD_STAMP="31.12.2026 · 08:11", CHECKED_DATE="31.12.2026";
+const VIDEOS=[{"id": 45, "youtubeId": "x_TEmiEylxI", "title": "מימוש עצמי - מה זה עצמי?", "author": "שעשני אישה", "category": "soul", "durationLabel": null, "reason": "מימוש עצמי, משמעות וייעוד בחיים", "addedAt": 1798697579109}, {"id": 44, "youtubeId": "g5hzCNviwfA", "title": "איך למתן תגובות רגשיות אוטומטיות במצבי קיצון | אופוריה, משבר, וויסות רגשי", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "soul", "durationLabel": null, "reason": "חגי שלו, ויסות רגשי במצבי קיצון", "addedAt": 1798697577720}, {"id": 43, "youtubeId": "cJNogC_UFlM", "title": "איך מעוררים סינרגיה בין בני אדם וחיבור בינאישי שיוצר משהו גדול יותר?", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "business", "durationLabel": null, "reason": "חגי שלו, סינרגיה וחיבור שיוצר משהו גדול", "addedAt": 1798697576323}, {"id": 42, "youtubeId": "popd0fvw7y4", "title": "לתוצר מעולה, כדאי ליצור כד חימר אחד מושלם, או לייצר כדים רבים? פרפקציוניזם, ללמוד מטעות, שיפור מתמיד", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "discipline", "durationLabel": null, "reason": "חגי שלו, ללמוד מטעות במקום פרפקציוניזם", "addedAt": 1798697574802}, {"id": 41, "youtubeId": "6B1CfYPg1HA", "title": "אם אתה מרגיש תקוע בחיים, הסרטון הזה בשבילך", "author": "Eternal Athlete | פיתוח יכולות פיזיות", "category": "discipline", "durationLabel": null, "reason": "מרגיש תקוע? לא חסרה מוטיבציה, חסרה תוכנית", "addedAt": 1798697573485}, {"id": 40, "youtubeId": "0Jh42GLxZO0", "title": "\"אל תדבר איתי על כסף\": הסרטון שישנה לכם את המחשבה", "author": "ערוץ 2000", "category": "stories", "durationLabel": null, "reason": "ערוץ 2000, הכרת הטוב ותודה על הקטן", "addedAt": 1798697571922}, {"id": 39, "youtubeId": "jSo3xsmFm2Y", "title": "✨ תמשיך מחכה לך אור גדול! | רדיו אור ברסלב", "author": "אור הגנוז ברסלב", "category": "stories", "durationLabel": null, "reason": "תמשיך, מחכה לך אור גדול, חיזוק קצר", "addedAt": 1798697570261}, {"id": 38, "youtubeId": "J_fr7AEgmXg", "title": "מה אתם מוכנים לעשות כדי להגשים חלום? מציאת הייעוד, הכוונה תעסוקתית, מימוש הפוטנציאל והגשמה", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "stories", "durationLabel": null, "reason": "חגי שלו, מה מוכנים לעשות כדי להגשים חלום", "addedAt": 1798697568755}, {"id": 37, "youtubeId": "BNfTGyje-Tk", "title": "דווקא מתוך הקשיים צומחים ומקבלים כוחות אדירים!", "author": "ידידי ישיבת נהר שלום-המקובל הרב בניהו שמואלי ", "category": "stories", "durationLabel": null, "reason": "דווקא מתוך הקשיים צומחים ומקבלים כוחות", "addedAt": 1798697441882}, {"id": 36, "youtubeId": "Ni9yvkMFZn4", "title": "תאמינו בעצמכם עוד לפני ההוכחות | הסוד של הרץ ששבר את מחסום ארבע הדקות", "author": "הקול קיים בך", "category": "stories", "durationLabel": null, "reason": "רוג'ר באניסטר, להאמין עוד לפני ההוכחות", "addedAt": 1798697440406}, {"id": 35, "youtubeId": "UXdjdvd4594", "title": "הרבי מליובביץ' ודוקטור ויקטור פרנקל", "author": "יפתח לוזיה - yiftach luzia", "category": "soul", "durationLabel": null, "reason": "פרנקל ברגעיו הקשים והעידוד שקיבל, בעברית", "addedAt": 1798697440346}, {"id": 34, "youtubeId": "Qb9NQNTn4K0", "title": "יום השואה - ויקטור פראנקל - האדם מחפש משמעות", "author": "ערן קהלני", "category": "soul", "durationLabel": null, "reason": "ויקטור פרנקל והאדם מחפש משמעות, בעברית", "addedAt": 1798697440323}, {"id": 33, "youtubeId": "YlDNzsm5JJI", "title": "למי קראת נכה? עם אוהד יפרח | פרק #84 \"תחנת הדלק לנשמה\"", "author": "קרן ידובסקי חרותי", "category": "stories", "durationLabel": null, "reason": "אוהד יפרח, חיים עם שיתוק מוחין והבחירה לנסוק", "addedAt": 1798697440241}, {"id": 32, "youtubeId": "2q-r2yFzrLM", "title": "בני צבר משיט סירה. צילום: מירי צבר", "author": "zerach zerach gan yavne", "category": "stories", "durationLabel": null, "reason": "בני צבר, אמן עם סיפור חיים מעורר השראה", "addedAt": 1798697440186}, {"id": 31, "youtubeId": "xB7Evw2Ct-E", "title": "הופסידי 63 עם דניאל מגן - סיפור מעורר השראה של התמודדות עם אוסידי", "author": "HOPE.C.D הופסידי - הכל על OCD אוסידי", "category": "stories", "durationLabel": null, "reason": "דניאל מגן, סיפור התמודדות מעורר השראה", "addedAt": 1798697440127}, {"id": 30, "youtubeId": "R0zPsflCSUM", "title": "פודקאסט מדברים ערכים | פרק 7 | יעל עראמי כהן |המתנה הייחודית שלנו, חוסן מנטלי ברגעי האמת וקידוש הדרך", "author": "Dando | דנדו", "category": "sport", "durationLabel": null, "reason": "חוסן מנטלי ברגעי האמת וקידוש הדרך", "addedAt": 1798697438463}, {"id": 29, "youtubeId": "Wel6u32JebE", "title": "הרצאתו של ד\"ר חיים שפירא: אני חושב משמע אני טועה", "author": "המסלול האקדמי המכללה למינהל (College of Management Academic Studies)", "category": "soul", "durationLabel": null, "reason": "ד\"ר חיים שפירא, בעיות של אנשים ללא בעיות", "addedAt": 1798697438355}, {"id": 28, "youtubeId": "s3XQLgNNu4c", "title": "מי מדבר בתוך הראש שלך? להבין את חידת התודעה", "author": "מסע המודעות העצמית", "category": "soul", "durationLabel": null, "reason": "מי מדבר בתוך הראש שלך, יונג וחידת התודעה", "addedAt": 1798697438298}, {"id": 27, "youtubeId": "JJFxjZ9IDYc", "title": "מורידים נעליים עם רום היחפן פרק 82 | רועי קלמר | מרואה חשבון לספורטאי", "author": "רום היחפן - Barefoot_Rom", "category": "sport", "durationLabel": null, "reason": "רועי קלמר, מרואה חשבון לספורטאי אולטרה מרתון", "addedAt": 1798697438216}, {"id": 26, "youtubeId": "UXCT2GGHeps", "title": "מה גרם לכולם לבכות ?🥲 (אמיתי)", "author": "Dylen Dror", "category": "soul", "durationLabel": null, "reason": "פרופ' יורם יובל, איך להיות מאושר", "addedAt": 1798697438169}, {"id": 25, "youtubeId": "DvZn3QXP-1c", "title": "פרק 16 | שי גיל: המסע אל האותנטי – חניכה מיסטית, הגוף ומעקף רוחני", "author": "Niv Arviv-Dugo", "category": "soul", "durationLabel": null, "reason": "שי גיל, פסיכותרפיסט יונגיאני, המסע אל האותנטי", "addedAt": 1798697438095}, {"id": 24, "youtubeId": "86Vt19rjc9s", "title": "בדרך שלו: הטריאתלט שחר עגור מסכם עונה בפודקאסט שוונג ולא מתבייש לחלום", "author": "ShvoongSportTV | שוונג", "category": "sport", "durationLabel": null, "reason": "שחר עגור, טריאתלט שלא מתבייש לחלום", "addedAt": 1798697436924}, {"id": 23, "youtubeId": "SphoeWyVNB8", "title": "איתן עזריה: ייעוד, תוצאות, הגשמת חלומות, ואיך לגדל ילדים ווינרים | פודקאסט גבולות הגיון פרק #42", "author": "פודקאסט גבולות הגיון עם עידן שלי", "category": "sport", "durationLabel": null, "reason": "איתן עזריה, איך לא לקשור ערך עצמי לתוצאות", "addedAt": 1798697436905}, {"id": 22, "youtubeId": "urjkOeRnCEg", "title": "חוק ה-1%: הדרך המדעית לבניית הרגלים שלא נשברים", "author": "הגשמה עצמית", "category": "discipline", "durationLabel": null, "reason": "חוק ה-1%, הרגלים קטנים שלא נשברים", "addedAt": 1798697436811}, {"id": 21, "youtubeId": "CL-l2UDSdjA", "title": "למה אתם מתחילים בהתלהבות ומוותרים אחרי שבועיים? איך להתמיד גם כשאין חשק | נטע ריבקין", "author": "איך הצלחת? | הפודקאסט של עידן בן אור", "category": "sport", "durationLabel": null, "reason": "נטע ריבקין, איך מתמידים כשאין תוצאות עדיין", "addedAt": 1798697436758}, {"id": 20, "youtubeId": "CKZd69ZHx-I", "title": "בלי תירוצים – האם יש נוסחה מנצחת להתמדה? ד״ר תומר גוטמן", "author": "TAUVOD", "category": "sport", "durationLabel": null, "reason": "בלי תירוצים, נוסחה להתמדה בפעילות גופנית", "addedAt": 1798697436690}, {"id": 19, "youtubeId": "z2UxObDE7Js", "title": "להתרגל להצליח בעסקים, בניהול ובקריירה – הרצאה מלאה לפי עקרונות הספר \"להתרגל להצליח\"", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "discipline", "durationLabel": "כשעה ו-23 דקות לפי המקור", "reason": "להתרגל להצליח, הרצאה מלאה על מרכיבי ההצלחה", "addedAt": 1798697436600}, {"id": 18, "youtubeId": "hBQ0LMfvqKY", "title": "כוח רצון זה לא מספיק. זה מה שבאמת יחזיק אתכם! | עונה 1, פרק 4", "author": "ניסים לסרי העמוד הרשמי", "category": "discipline", "durationLabel": null, "reason": "כוח רצון לא מספיק, סביבה מנצחת מחזיקה לאורך זמן", "addedAt": 1798697435124}, {"id": 17, "youtubeId": "U9gwCVZUPNs", "title": "המומחה לפסיכולוגיה: הסביבה שלכם הורסת לכם את המטרות בשקט! | פרופ׳ עוז גוטרמן", "author": "נתנאל אברהם", "category": "discipline", "durationLabel": null, "reason": "פרופ' עוז גוטרמן, חוקר מוטיבציה, על סוד ההתמדה", "addedAt": 1798697435023}, {"id": 16, "youtubeId": "Gm5fWBSPgFw", "title": "רון לנדסמן -ממינוס 50,000 ש\"ח לרשת תיווך נדל\"ן", "author": "חשוב והתעשר - פודקאסט חווייתי בהנחיית אבישי אשכנזי", "category": "business", "durationLabel": null, "reason": "רון לנדסמן, מסוכן תיווך לרשת נדל\"ן ארצית", "addedAt": 1798697434976}, {"id": 15, "youtubeId": "SEdwbFV4I2o", "title": "מנטליות מנצחת במסחר | קטע מתוך הרצאה ל400 סוחרים!", "author": "תמיר דמרי 🧠 הערוץ הרשמי", "category": "business", "durationLabel": null, "reason": "מנטליות מנצחת, מה באמת רוצים מהכסף ומההצלחה", "addedAt": 1798697434783}, {"id": 14, "youtubeId": "TR7z8qzbAe8", "title": "מעסקת נדל\"ן ראשונה, לבניין בלב שוק מחנה יהודה - הסיפור של צחי קווטינסקי", "author": "BTB - Be The Bank", "category": "business", "durationLabel": null, "reason": "צחי קווטינסקי, מעסקת נדל\"ן ראשונה לבניין במחנה יהודה", "addedAt": 1798697434642}, {"id": 13, "youtubeId": "x4l450bJEmc", "title": "הרצאה מלאה \"להתרגל להצליח\" בכנס של לשכת רואי חשבון בים המלח", "author": "‫חגי שלו - להתרגל להצליח בעסקים ובקריירה (מאמן עסקי ואימון עסקי)‬‎", "category": "business", "durationLabel": "כשעה ו-9 דקות לפי המקור", "reason": "חגי שלו, להתרגל להצליח בעסקים ובקריירה", "addedAt": 1798697434578}, {"id": 12, "youtubeId": "MaNS5lVUu4I", "title": "25 שניות לעלות את האנרגיה שלך | תזכורת יומית בשבילך   #מנטרותחיוביות #התפתחותאישית #אהבה #אנרגיות", "author": "מנטרות חיוביות לשפע", "category": "morning", "durationLabel": "קצרצר, 25 שניות לפי הכותרת", "reason": "תזכורת קצרצרה להעלות אנרגיה", "addedAt": 1798697433104}, {"id": 11, "youtubeId": "JdtJ78W8WLw", "title": "חיים פורמן: ״בנית לעצמך כלא, לא עסק״ | המנגנון לאחוזון העליון והאמת על רעב וכסף", "author": "חיים פורמן | Haim Furman", "category": "business", "durationLabel": null, "reason": "חיים פורמן על מנגנון עסקי במקום כלא של עבודה", "addedAt": 1798697433041}, {"id": 10, "youtubeId": "Yd8wHg9st-4", "title": "יזמות עסקית: ניהול משברים והפיכת אתגרים לצמיחה | פרק 1 | שי דיין וקולגות.", "author": "Shay Dayan - שי דיין", "category": "business", "durationLabel": null, "reason": "ניהול משברים והפיכת אתגרים לצמיחה עסקית", "addedAt": 1798697433011}, {"id": 9, "youtubeId": "Q7FHOB14oPM", "title": "ירוק בעיניים: הפודקאסט שבו כסף מדבר ואשליות נשרפות - פרק הפתיחה", "author": "חיים פורמן | Haim Furman", "category": "business", "durationLabel": null, "reason": "יזמות אמיתית, מספרים והחלטות בלי אשליות", "addedAt": 1798697432987}, {"id": 8, "youtubeId": "8_I1bwozeZE", "title": "60. איך לבנות עסק מצליח, מוביל בתחומו, על בסיס של 5 מוצרים קטנים בלבד, עם אביב גיל", "author": "ישעיהו ריבּ | וובינרים שמוכרים", "category": "business", "durationLabel": null, "reason": "אביב גיל, איך בונים עסק מוביל על 5 מוצרים קטנים", "addedAt": 1798697432966}, {"id": 7, "youtubeId": "VSVucvgPpzE", "title": "מחלום קטן לחברה של 1,000,000,000$ | הסיפור של רענן כהן | המדריך לעסק מצליח פרק 7", "author": "קובי וואנצובסקי יועץ עסקי ", "category": "business", "durationLabel": null, "reason": "רענן כהן, מחלום קטן לחברה של מיליארד דולר", "addedAt": 1798697432754}, {"id": 6, "youtubeId": "TmXmguG5TWo", "title": "מהן 3 השאלות שיוציאו אתכם משביזות הבוקר?", "author": "Sapir Zisman", "category": "morning", "durationLabel": null, "reason": "3 שאלות פשוטות שמכוונות את הבוקר ואת כל היום", "addedAt": 1798697431029}, {"id": 5, "youtubeId": "fcc6fVh87A4", "title": "האזינו בכל בוקר ופתחו שפע חדש || מנטרות חיוביות לאנרגיה גבוהה וביטחון עצמי", "author": "מנטרות חיוביות לשפע", "category": "morning", "durationLabel": null, "reason": "מנטרות בוקר לאנרגיה גבוהה וביטחון עצמי", "addedAt": 1798697430940}, {"id": 4, "youtubeId": "ymX7vMFvS54", "title": "הצהרות חיוביות לגברים", "author": "MeditationLibrary", "category": "morning", "durationLabel": null, "reason": "15 הצהרות חיוביות מהידועות בעולם ההתפתחות האישית", "addedAt": 1798697430885}, {"id": 3, "youtubeId": "cOwHCnyXVIM", "title": "האזינו בכל יום ותקבלו ביטחון עצמי גבוה ✨ הצהרות חיוביות לחיזוק האמונה והעלאת התדר", "author": "מנטרות חיוביות לשפע", "category": "morning", "durationLabel": null, "reason": "הצהרות חיוביות לחיזוק ביטחון ואמונה לפתיחת היום", "addedAt": 1798697430871}, {"id": 2, "youtubeId": "qWxXyPnRNoA", "title": "הצהרות חיוביות לשמיעה בכל בוקר | לחיזוק ערך עצמי וביטחון גבוה", "author": "מנטרות חיוביות לשפע", "category": "morning", "durationLabel": null, "reason": "הצהרות בוקר לגברים, ערך עצמי וביטחון גבוה", "addedAt": 1798697430789}, {"id": 1, "youtubeId": "NT3hf1BxLcA", "title": "לפתוח את הבוקר ברגל ימין - דמיון מודרך להכנסת אנרגיה ואור לתוך היום שלך", "author": "יפעת ברכה", "category": "morning", "durationLabel": "כ-9 דקות לפי המקור", "reason": "לפתוח את הבוקר ברגל ימין, שמחה ואנרגיה", "addedAt": 1798697430741}];
+const CATEGORY_LABEL={morning:"בוקר ואנרגיה",business:"עסקים והצלחה",discipline:"התמדה ומשמעת",sport:"ספורט",soul:"נפש ופילוסופיה",stories:"סיפורים מעוררי השראה"};
+const CATEGORY_ICON={morning:"🌅",business:"💼",discipline:"🧱",sport:"🏃",soul:"🕊️",stories:"✨"};
+const ALL_CATEGORIES=Object.keys(CATEGORY_LABEL);
+const LS_KEY="avi-motivation-1.1.0";
+const DEFAULT_PREFS={categories:ALL_CATEGORIES.slice(),energy:"balanced",length:"any",avoid:""};
+let S=loadState();
+function loadState(){
+  const base={stars:{},favs:[],trashed:[],gone:[],plays:{},skips:{},events:[],prefs:JSON.parse(JSON.stringify(DEFAULT_PREFS)),lastBackupAt:null};
+  try{const raw=localStorage.getItem(LS_KEY);if(!raw)return base;const p=JSON.parse(raw);
+    return Object.assign(base,p,{prefs:Object.assign(JSON.parse(JSON.stringify(DEFAULT_PREFS)),p.prefs||{})});
+  }catch(e){return base;}
+}
+let saveWarned=false;
+function save(){
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));
+    if(localStorage.getItem(LS_KEY)!==JSON.stringify(S))throw new Error("readback");
+  }catch(e){if(!saveWarned){saveWarned=true;toast("השמירה במכשיר לא הצליחה. כדאי להוריד גיבוי ממסך עוד.");}}
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function thumb(v){return "https://i.ytimg.com/vi/"+v.youtubeId+"/hqdefault.jpg";}
+function watchUrl(v){return "https://www.youtube.com/watch?v="+v.youtubeId;}
+function duration(v){return v.durationLabel||"משך לא צוין";}
+function isTrashed(v){return S.trashed.indexOf(v.id)>=0;}
+function isGone(v){return S.gone.indexOf(v.id)>=0;}
+function activeVideos(){return VIDEOS.filter(function(v){return !isTrashed(v)&&!isGone(v);});}
+function greeting(h){if(h<5)return"לילה טוב, אבי";if(h<12)return"בוקר טוב, אבי";if(h<17)return"צהריים טובים, אבי";if(h<21)return"ערב טוב, אבי";return"לילה טוב, אבי";}
+function hourBucket(h){return h<11?"morning":h<17?"day":"evening";}
+const TIME_CATEGORY={morning:["morning","discipline","business"],day:["business","discipline","sport"],evening:["soul","stories","morning"]};
+function learnMaps(){
+  const cat={},auth={},hourCat={};const byId={};VIDEOS.forEach(function(v){byId[v.id]=v;});
+  S.events.slice(-500).forEach(function(ev){
+    if(ev.type!=="play"&&ev.type!=="star"&&ev.type!=="favorite")return;
+    const v=byId[ev.id];if(!v)return;const w=ev.type==="play"?1:2;
+    cat[v.category]=(cat[v.category]||0)+w;auth[v.author]=(auth[v.author]||0)+w;
+    const k=hourBucket(ev.hour)+":"+v.category;hourCat[k]=(hourCat[k]||0)+w;
+  });
+  return{cat:cat,auth:auth,hourCat:hourCat};
+}
+function scoreVideo(v,hour){
+  const maps=learnMaps();const why=[];let score=10;const bucket=hourBucket(hour);
+  const rank=(TIME_CATEGORY[bucket]||[]).indexOf(v.category);
+  if(rank>=0){score+=26-rank*8;why.push(bucket==="morning"?"מתאים לשעת הבוקר":bucket==="day"?"מתאים לשעות היום":"מתאים לערב");}
+  if(S.prefs.categories.indexOf(v.category)>=0)score+=8;else score-=25;
+  const stars=S.stars[v.id]||0;
+  if(stars>0){score+=stars*9;if(stars>=4)why.push("דירגת אותו "+stars+" כוכבים");}
+  if(S.favs.indexOf(v.id)>=0){score+=22;why.push("אחד המועדפים שלך");}
+  const cp=maps.cat[v.category]||0;
+  if(cp>0){score+=Math.min(20,cp*3);if(cp>=3)why.push("אתה חוזר למחלקת "+CATEGORY_LABEL[v.category]);}
+  const ap=maps.auth[v.author]||0;
+  if(ap>=2){score+=Math.min(15,ap*4);why.push("אהבת תכנים של "+v.author);}
+  if((maps.hourCat[bucket+":"+v.category]||0)>=2){score+=10;why.push("בשעה כזאת אתה בוחר במחלקה הזאת");}
+  score-=(S.skips[v.id]||0)*14;
+  const play=S.plays[v.id];
+  if(!play||!play.count){score+=6;why.push("עוד לא שמעת אותו");}
+  if(play&&play.last){const days=(Date.now()-play.last)/86400000;if(days<1)score-=30;else if(days<3)score-=12;}
+  if(S.prefs.energy==="strong"&&(v.category==="morning"||v.category==="sport"))score+=8;
+  if(S.prefs.energy==="calm"&&(v.category==="soul"||v.category==="stories"))score+=8;
+  const avoid=(S.prefs.avoid||"").trim();
+  if(avoid&&(v.title+" "+v.author).indexOf(avoid)>=0)score-=60;
+  if(v.reason)why.push(v.reason);
+  if(why.length===0)why.push("בחירה טובה מהמחלקה");
+  return{score:score,why:why};
+}
+function normalizeHebrew(t){return String(t).replace(/[֑-ׇ]/g,"").replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ").replace(/["'׳״.,!?()[\]{}:;|/\\_-]/g," ").toLowerCase().replace(/\s+/g," ").trim();}
+function skeleton(t){return normalizeHebrew(t).replace(/[וי]/g,"");}
+function searchScore(v,q){
+  const nq=normalizeHebrew(q);if(!nq)return 0;
+  const hay=normalizeHebrew(v.title+" "+v.author+" "+CATEGORY_LABEL[v.category]+" "+(v.reason||""));
+  const haySkel=skeleton(hay);let score=0;
+  nq.split(" ").forEach(function(token){
+    if(!token)return;
+    if(hay.indexOf(token)>=0)score+=10+token.length;
+    else if(skeleton(token).length>=2&&haySkel.indexOf(skeleton(token))>=0)score+=7;
+    else if(hay.split(" ").some(function(w){return w.indexOf(token)===0||token.indexOf(w)===0;}))score+=4;
+  });
+  return score;
+}
+let view="home", category="morning", searchText="", playingId=null;
+let mood={energy:null,need:null,length:null,round:0};
+let catFilter="", catSort="recommended";
+let prefsDraft=null, prefsSaved=false;
+const app=document.getElementById("app"), layer=document.getElementById("layer"), navEl=document.getElementById("nav");
+function hourNow(){return new Date().getHours();}
+function recommended(){
+  const list=activeVideos();if(!list.length)return null;
+  return list.map(function(v){const s=scoreVideo(v,hourNow());return{video:v,score:s.score,why:s.why};})
+    .sort(function(a,b){return b.score-a.score;})[0];
+}
+function starsHtml(v){
+  const val=S.stars[v.id]||0;let h='<div class="stars" role="group" aria-label="דירוג כוכבים: '+esc(v.title)+'">';
+  for(let n=1;n<=5;n++)h+='<button type="button" class="star'+(n<=val?" on":"")+'" aria-label="'+n+' כוכבים" aria-pressed="'+(val===n)+'" onclick="setStars('+v.id+','+n+')">★</button>';
+  h+='<span class="starlabel">'+(val>0?"הדירוג שלי: "+val:"דרג אותי")+"</span></div>";
+  return h;
+}
+function cardHtml(v){
+  const fav=S.favs.indexOf(v.id)>=0;
+  return '<article class="vcard"><div class="vflex">'
+    +'<img class="thumb" src="'+thumb(v)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+    +'<div style="min-width:0;flex:1"><h3 class="vtitle">'+esc(v.title)+"</h3>"
+    +'<p class="meta">'+esc(v.author)+" · "+CATEGORY_LABEL[v.category]+" · "+esc(duration(v))+"</p>"
+    +(v.reason?'<p class="meta">'+esc(v.reason)+"</p>":"")
+    +'</div></div><div class="vrow">'+starsHtml(v)
+    +'<div class="actions"><button type="button" class="playbtn" aria-label="נגן עכשיו: '+esc(v.title)+'" onclick="play('+v.id+')">▶ נגן</button>'
+    +'<button type="button" class="iconbtn" aria-label="'+(fav?"הסר מהמועדפים":"הוסף למועדפים")+'" aria-pressed="'+fav+'" style="color:'+(fav?"var(--heart)":"var(--dim)")+'" onclick="toggleFav('+v.id+')">'+(fav?"❤️":"🤍")+"</button>"
+    +'<button type="button" class="iconbtn" aria-label="מחק: '+esc(v.title)+'" onclick="askDelete('+v.id+')">🗑️</button>'
+    +"</div></div></article>";
+}
+function listHtml(videos,empty){
+  if(!videos.length)return '<p class="card" style="text-align:center;font-size:18px;font-weight:700">'+esc(empty)+"</p>";
+  return videos.map(cardHtml).join("");
+}
+function backBtn(label,target){return '<button type="button" class="back" onclick="go(\''+target+'\')">→ '+esc(label)+"</button>";}
+function renderNav(){
+  const items=[["home","🏠","בית"],["departments","📚","מחלקות"],["new","✨","חדש"],["more","•••","עוד"]];
+  navEl.innerHTML=items.map(function(it){
+    const active=(view===it[0])||(it[0]==="departments"&&view==="category")||(it[0]==="more"&&(view==="prefs"||view==="trash"||view==="favorites"));
+    return '<button type="button" class="'+(active?"active":"")+'" aria-label="'+it[2]+'" '+(active?'aria-current="page"':"")+' onclick="go(\''+it[0]+'\')"><span class="ic" aria-hidden="true">'+it[1]+"</span>"+it[2]+"</button>";
+  }).join("");
+}
+function go(v,c){if(c)category=c;view=v;window.scrollTo(0,0);render();}
+function render(){
+  renderNav();
+  if(view==="home")renderHome();
+  else if(view==="departments")renderDepartments();
+  else if(view==="category")renderCategory();
+  else if(view==="search")renderSearch();
+  else if(view==="new")renderNew();
+  else if(view==="favorites")renderFavorites();
+  else if(view==="mood")renderMood();
+  else if(view==="prefs")renderPrefs();
+  else if(view==="trash")renderTrash();
+  else renderMore();
+}
+function renderHome(){
+  const rec=recommended();const total=activeVideos().length;
+  let h="<h1>🌿 "+greeting(hourNow())+'</h1><p class="dim small" style="margin:4px 0 0">מוטיבציה והשראה · גרסה '+VERSION+" · "+BUILD_STAMP+" · "+total+" סרטונים בעברית</p>";
+  if(rec){
+    h+='<button type="button" class="giant" onclick="play('+rec.video.id+')">▶ נגן לי עכשיו</button>';
+    h+='<section class="card" aria-label="ההמלצה בשבילך"><div class="vflex">'
+      +'<img class="thumb-sm" src="'+thumb(rec.video)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
+      +'<div style="min-width:0"><h2 style="font-size:18px;line-height:1.35">'+esc(rec.video.title)+"</h2>"
+      +'<p class="meta">'+esc(rec.video.author)+" · "+CATEGORY_LABEL[rec.video.category]+" · "+esc(duration(rec.video))+"</p>"
+      +'<p class="why">למה הוצע לי: '+esc(rec.why.join(" · "))+"</p></div></div>"
+      +'<p class="dim small" style="margin:12px 0 0">💡 טיפ: דרג בכוכבים עוד כמה סרטונים, והמוח ילמד מהר יותר מה מניע אותך.</p></section>';
+  }else{
+    h+='<section class="card" style="text-align:center"><p style="font-size:20px;font-weight:700;margin:0">כל הסרטונים בסל המחזור</p><p class="dim">אפשר לשחזר אותם ממסך עוד ← סל מחזור.</p></section>';
+  }
+  h+='<div class="entries">'
+    +'<button type="button" class="entry" onclick="go(\'category\',\'morning\')">🌅 פתיחת בוקר</button>'
+    +'<button type="button" class="entry" onclick="go(\'category\',\'business\')">💼 עסקים והצלחה</button>'
+    +'<button type="button" class="entry" onclick="go(\'mood\')">🧭 איך אני עכשיו?</button>'
+    +'<button type="button" class="entry" onclick="surprise()">🎲 הפתיע אותי</button></div>';
+  h+='<section class="card" aria-label="חיפוש בעברית"><h2 style="font-size:18px">🔎 חיפוש בעברית</h2>'
+    +'<p class="dim small" style="margin:4px 0 0">אפשר גם חלק ממילה, למשל: התמד, בוקר, פרנקל</p>'
+    +'<label class="sr" for="home-search">מה לחפש?</label>'
+    +'<input type="search" id="home-search" placeholder="מה לחפש?" value="'+esc(searchText)+'" oninput="searchText=this.value" onkeydown="if(event.key===\'Enter\'&&searchText.trim())go(\'search\')">'
+    +'<button type="button" class="btn" onclick="if(searchText.trim())go(\'search\')">חפש</button></section>';
+  app.innerHTML=h;
+}
+function renderDepartments(){
+  let h='<h1>מחלקות</h1><p class="dim" style="margin:4px 0 0">בחר מחלקה, כמו במטבח ובמדיטציה.</p><div style="margin-top:8px">';
+  ALL_CATEGORIES.forEach(function(c){
+    const count=activeVideos().filter(function(v){return v.category===c;}).length;
+    h+='<button type="button" class="rowbtn" aria-label="'+CATEGORY_LABEL[c]+", "+count+' סרטונים" onclick="go(\'category\',\''+c+'\')"><span style="font-size:20px">'+CATEGORY_ICON[c]+" "+CATEGORY_LABEL[c]+'</span><span class="count">'+count+"</span></button>";
+  });
+  app.innerHTML=h+"</div>";
+}
+function renderCategory(){
+  const videos=activeVideos().filter(function(v){return v.category===category;});
+  let shown=videos.filter(function(v){return !catFilter.trim()||searchScore(v,catFilter)>0;});
+  shown=shown.slice().sort(function(a,b){
+    if(catSort==="stars")return (S.stars[b.id]||0)-(S.stars[a.id]||0)||(((S.plays[b.id]||{}).count)||0)-(((S.plays[a.id]||{}).count)||0);
+    if(catSort==="newest")return b.addedAt-a.addedAt;
+    if(catSort==="name")return a.title.localeCompare(b.title,"he");
+    return scoreVideo(b,hourNow()).score-scoreVideo(a,hourNow()).score;
+  });
+  let h=backBtn("חזרה למחלקות","departments")
+    +"<h1>"+CATEGORY_ICON[category]+" "+CATEGORY_LABEL[category]+" · "+videos.length+"</h1>"
+    +'<div style="display:grid;gap:12px;margin-top:16px">'
+    +'<label class="sr" for="cat-search">חיפוש בתוך המחלקה</label>'
+    +'<input type="search" id="cat-search" placeholder="חיפוש בתוך המחלקה, גם חלק ממילה" value="'+esc(catFilter)+'" oninput="catFilter=this.value;renderCategoryKeep()">'
+    +'<label class="sr" for="cat-sort">מיון</label><select id="cat-sort" onchange="catSort=this.value;render()">'
+    +[["recommended","מומלץ בשבילי"],["stars","הכוכבים שלי"],["newest","חדש ביותר"],["name","לפי שם"]].map(function(o){
+      return '<option value="'+o[0]+'"'+(catSort===o[0]?" selected":"")+">"+o[1]+"</option>";}).join("")
+    +"</select></div>"
+    +'<div id="cat-list">'+listHtml(shown,catFilter?"לא נמצא במחלקה הזאת. נסה חלק אחר של המילה.":"המחלקה ריקה כרגע.")+"</div>";
+  app.innerHTML=h;
+}
+function renderCategoryKeep(){
+  const el=document.getElementById("cat-search");const pos=el?el.selectionStart:0;
+  renderCategory();
+  const el2=document.getElementById("cat-search");if(el2){el2.focus();try{el2.setSelectionRange(pos,pos);}catch(e){}}
+}
+function renderSearch(){
+  const ranked=activeVideos().map(function(v){return{video:v,score:searchScore(v,searchText)};})
+    .filter(function(r){return r.score>0;}).sort(function(a,b){return b.score-a.score;});
+  const strong=ranked.filter(function(r){return r.score>=10;});
+  const shown=(strong.length?strong:ranked).slice(0,20);
+  let h=backBtn("חזרה לבית","home")+'<h1>🔎 תוצאות חיפוש</h1>'
+    +'<label class="sr" for="search-again">מה לחפש?</label>'
+    +'<input type="search" id="search-again" placeholder="מה לחפש? אפשר חלק ממילה" value="'+esc(searchText)+'" oninput="searchText=this.value;renderSearchKeep()" style="margin-top:16px;background:var(--surface)">';
+  if(searchText.trim()&&shown.length)
+    h+='<p style="font-weight:700;color:var(--dim)">'+(strong.length?"נמצאו "+shown.length+" סרטונים":"לא נמצאה התאמה מדויקת. אלה האפשרויות הקרובות ביותר:")+"</p>";
+  const finalList=strong.length?shown:shown.slice(0,3);
+  h+=listHtml(finalList.map(function(r){return r.video;}),
+    searchText.trim()?"לא נמצא סרטון כזה באפליקציה. נסה מילה אחרת, למשל: בוקר, התמדה, עסקים, פרנקל.":"כתוב מילה או חלק ממילה כדי לחפש.");
+  app.innerHTML=h;
+}
+function renderSearchKeep(){
+  const el=document.getElementById("search-again");const pos=el?el.selectionStart:0;
+  renderSearch();
+  const el2=document.getElementById("search-again");if(el2){el2.focus();try{el2.setSelectionRange(pos,pos);}catch(e){}}
+}
+function renderNew(){
+  const latest=activeVideos().slice().sort(function(a,b){return b.addedAt-a.addedAt||b.id-a.id;}).slice(0,12);
+  let h='<h1>✨ חדש בשבילי</h1><p class="dim" style="margin:4px 0 0">האחרונים שנוספו לקטלוג, נבדקו מול יוטיוב ב-'+CHECKED_DATE+". בגרסה הציבורית אין סריקה יומית חיה ברשת - החיפוש היומי רץ במרחב הפרטי, וכאן מוצגים האחרונים שנוספו נכון לתאריך הבדיקה.</p>";
+  h+=listHtml(latest,"אין סרטונים כרגע.");
+  app.innerHTML=h;
+}
+function renderFavorites(){
+  const favs=activeVideos().filter(function(v){return S.favs.indexOf(v.id)>=0;});
+  app.innerHTML=backBtn("חזרה לבית","home")+"<h1>המועדפים שלי ❤️</h1>"
+    +listHtml(favs,"עוד אין מועדפים. לחץ על הלב בכל סרטון שאהבת.");
+}
+
+function moodQuestion(title,key,options){
+  let h='<section class="card"><h2>'+title+'</h2><div class="grid3">';
+  options.forEach(function(o){
+    h+='<button type="button" class="choice'+(mood[key]===o[0]?" sel":"")+'" aria-pressed="'+(mood[key]===o[0])+'" onclick="mood.'+key+"='"+o[0]+"';renderMood()\">"+o[1]+"</button>";
+  });
+  return h+"</div></section>";
+}
+function renderMood(){
+  let h=backBtn("חזרה לבית","home")+'<h1>🧭 מה מתאים לי עכשיו?</h1><p class="dim" style="margin:4px 0 0">שלוש לחיצות, והמוח בוחר בשבילך.</p>';
+  h+=moodQuestion("איך אני עכשיו?","energy",[["tired","😴 עייף"],["ok","🙂 רגיל"],["charged","⚡ טעון"]]);
+  h+=moodQuestion("מה אני צריך?","need",[["push","🚀 דחיפה"],["focus","🎯 ריכוז"],["inspiration","✨ השראה"]]);
+  h+=moodQuestion("כמה זמן יש לי?","length",[["short","קצר"],["medium","בינוני"],["long","ארוך"]]);
+  if(mood.energy&&mood.need&&mood.length){
+    const needCat={push:["morning","discipline","sport"],focus:["business","discipline"],inspiration:["stories","soul"],calm:["soul","morning"]};
+    const cands=activeVideos().map(function(v){
+      const s=scoreVideo(v,hourNow());let bonus=s.score;
+      if((needCat[mood.need]||[]).indexOf(v.category)>=0)bonus+=30;
+      if(mood.energy==="tired"&&v.category==="morning")bonus+=15;
+      if(mood.energy==="charged"&&(v.category==="business"||v.category==="sport"))bonus+=15;
+      if(mood.length==="short"&&v.durationLabel)bonus+=12;
+      if(mood.length==="long"&&!v.durationLabel)bonus+=6;
+      return{video:v,score:bonus,why:s.why};
+    }).sort(function(a,b){return b.score-a.score;});
+    if(cands.length){
+      const pick=cands[mood.round%Math.max(1,Math.min(5,cands.length))];
+      h+='<section class="card" aria-label="ההמלצה לפי המצב"><h2 style="font-size:18px">ההמלצה בשבילך עכשיו:</h2>'
+        +'<div class="vflex" style="margin-top:8px"><img class="thumb-sm" src="'+thumb(pick.video)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
+        +'<div style="min-width:0"><p style="font-weight:800;line-height:1.35;margin:0">'+esc(pick.video.title)+"</p>"
+        +'<p class="meta">'+esc(pick.video.author)+" · "+CATEGORY_LABEL[pick.video.category]+" · "+esc(duration(pick.video))+"</p>"
+        +'<p class="why">למה הוצע לי: '+esc(pick.why.join(" · "))+"</p></div></div>"
+        +'<div class="grid2"><button type="button" class="bigbtn primary" style="font-size:20px;font-weight:900" onclick="play('+pick.video.id+')">▶ נגן לי</button>'
+        +'<button type="button" class="bigbtn" onclick="mood.round++;renderMood()">תן אחר</button></div></section>';
+    }
+  }
+  app.innerHTML=h;
+}
+function prefsSummary(p){
+  const cats=p.categories.map(function(c){return CATEGORY_LABEL[c];}).join(", ")||"לא נבחרה מחלקה";
+  const energy={calm:"רגועה",balanced:"מאוזנת",strong:"חזקה"}[p.energy];
+  const length={any:"לא משנה",short:"קצר",long:"ארוך"}[p.length];
+  return "מחלקות אהובות: "+cats+" · אנרגיה: "+energy+" · אורך: "+length+(p.avoid.trim()?" · להימנע מ: "+p.avoid.trim():"");
+}
+function renderPrefs(){
+  if(!prefsDraft)prefsDraft=JSON.parse(JSON.stringify(S.prefs));
+  const p=prefsDraft;
+  let h=backBtn("חזרה לעוד","more")+'<h1>ההעדפות שלי</h1><p class="dim" style="margin:4px 0 0">הכול בגלילה אחת. בסוף לחץ שמור הכול.</p>';
+  h+='<section class="card"><h2>אילו מחלקות אהובות עליי?</h2>';
+  ALL_CATEGORIES.forEach(function(c){
+    h+='<label class="check"><input type="checkbox" '+(p.categories.indexOf(c)>=0?"checked":"")+' onchange="togglePrefCat(\''+c+'\',this.checked)">'+CATEGORY_ICON[c]+" "+CATEGORY_LABEL[c]+"</label>";
+  });
+  h+="</section>";
+  h+=prefChoice("איזו אנרגיה אני אוהב?","energy",[["calm","רגועה"],["balanced","מאוזנת"],["strong","חזקה"]]);
+  h+=prefChoice("איזה אורך מועדף?","length",[["any","לא משנה"],["short","קצר"],["long","ארוך"]]);
+  h+='<section class="card"><label for="avoid" style="font-size:20px;font-weight:800">מילה או נושא להימנע ממנו</label>'
+    +'<input type="text" id="avoid" placeholder="למשל שם של יוצר שלא מתאים" maxlength="200" value="'+esc(p.avoid)+'" oninput="prefsDraft.avoid=this.value;prefsSaved=false;updatePrefsSummary()"></section>';
+  h+='<section class="card" aria-label="סיכום ההעדפות"><h2 style="font-size:18px">סיכום ההעדפות שלי</h2><p id="prefs-summary" class="dim" style="margin:8px 0 0">'+esc(prefsSummary(p))+"</p></section>";
+  h+='<button type="button" class="giant" '+(p.categories.length===0?"disabled style=\"opacity:.6\"":"")+' onclick="savePrefs()">'+(prefsSaved?"✓ נשמר הכול":"שמור הכול")+"</button>";
+  if(p.categories.length===0)h+='<p role="alert" style="text-align:center;font-weight:700;color:var(--danger)">בחר לפחות מחלקה אחת</p>';
+  app.innerHTML=h;
+}
+function prefChoice(title,key,options){
+  let h='<section class="card"><h2>'+title+'</h2><div class="grid3">';
+  options.forEach(function(o){
+    h+='<button type="button" class="choice'+(prefsDraft[key]===o[0]?" sel":"")+'" aria-pressed="'+(prefsDraft[key]===o[0])+'" onclick="prefsDraft.'+key+"='"+o[0]+"';prefsSaved=false;renderPrefs()\">"+o[1]+"</button>";
+  });
+  return h+"</div></section>";
+}
+function togglePrefCat(c,checked){
+  prefsSaved=false;
+  if(checked){if(prefsDraft.categories.indexOf(c)<0)prefsDraft.categories.push(c);}
+  else prefsDraft.categories=prefsDraft.categories.filter(function(x){return x!==c;});
+  renderPrefs();
+}
+function updatePrefsSummary(){
+  const el=document.getElementById("prefs-summary");
+  if(el)el.textContent=prefsSummary(prefsDraft);
+}
+function savePrefs(){
+  if(!prefsDraft||prefsDraft.categories.length===0)return;
+  S.prefs=JSON.parse(JSON.stringify(prefsDraft));save();prefsSaved=true;
+  toast("כל ההעדפות נשמרו");renderPrefs();
+}
+function renderMore(){
+  const trashCount=VIDEOS.filter(function(v){return isTrashed(v)&&!isGone(v);}).length;
+  let h='<h1>עוד</h1><p class="dim" style="margin:4px 0 0">מוטיבציה והשראה · גרסה '+VERSION+" · "+BUILD_STAMP+"</p>";
+  h+='<button type="button" class="rowbtn" onclick="go(\'prefs\')"><span>⚙️ ההעדפות שלי</span><span aria-hidden="true">‹</span></button>'
+    +'<button type="button" class="rowbtn" onclick="go(\'favorites\')"><span>❤️ המועדפים שלי</span><span aria-hidden="true">‹</span></button>'
+    +'<button type="button" class="rowbtn" onclick="go(\'mood\')"><span>🧭 מה מתאים לי עכשיו?</span><span aria-hidden="true">‹</span></button>'
+    +'<button type="button" class="rowbtn" onclick="go(\'trash\')"><span>🗑️ סל מחזור</span><span class="count">'+trashCount+"</span></button>";
+  h+='<section class="card" aria-label="גיבוי"><h2>💾 גיבוי</h2><p class="dim" style="margin:4px 0 0">'
+    +(S.lastBackupAt?"גיבוי אחרון: "+esc(new Date(S.lastBackupAt).toLocaleString("he-IL")):"עוד לא נעשה גיבוי")
+    +'</p><div class="grid2"><button type="button" class="bigbtn primary" onclick="exportBackup()">הורד גיבוי</button>'
+    +'<button type="button" class="bigbtn" onclick="document.getElementById(\'restore-file\').click()">שחזר מגיבוי</button></div>'
+    +'<input type="file" id="restore-file" accept="application/json,.json" aria-label="בחר קובץ גיבוי לשחזור" class="hidden" onchange="importBackup(this)"></section>';
+  h+='<section class="card dim"><p style="margin:0">כל הסרטונים מדוברים בעברית ומנוגנים דרך יוטיוב. ייתכן שתופיע פרסומת של יוטיוב לפני הניגון, וזה תלוי ביוטיוב.</p>'
+    +'<p>המוח לומד מהכוכבים, מהמועדפים, מהניגונים ומהדילוגים שלך, ומציע בהתאם לשעה.</p>'
+    +'<p style="margin-bottom:0">בכנות: בגרסה הציבורית הזאת הנתונים שלך - כוכבים, מועדפים, מחוקים והעדפות - נשמרים במכשיר הזה בלבד. אין כאן שרת ואין סריקה יומית חיה ברשת אחרי סרטונים חדשים; אלה קיימים במרחב הפרטי של מוטיבציה והשראה. אם תמחק את נתוני ספארי, הנתונים במכשיר יימחקו - לכן כדאי להוריד גיבוי מדי פעם.</p></section>';
+  app.innerHTML=h;
+}
+function renderTrash(){
+  const videos=VIDEOS.filter(function(v){return isTrashed(v)&&!isGone(v);});
+  let h=backBtn("חזרה לעוד","more")+"<h1>🗑️ סל מחזור · "+videos.length+"</h1>";
+  if(!videos.length)h+='<p class="card" style="text-align:center;font-size:18px;font-weight:700">סל המחזור ריק.</p>';
+  videos.forEach(function(v){
+    h+='<article class="card"><h2 style="font-size:17px;line-height:1.35">'+esc(v.title)+'</h2><p class="meta">'+esc(v.author)+" · "+CATEGORY_LABEL[v.category]+"</p>"
+      +'<div class="grid2"><button type="button" class="bigbtn primary" onclick="restoreVideo('+v.id+')">שחזר</button>'
+      +'<button type="button" class="bigbtn" style="color:var(--danger)" onclick="deleteForever('+v.id+')">מחק לצמיתות</button></div></article>';
+  });
+  if(videos.length)
+    h+='<button type="button" class="rowbtn" style="justify-content:center;color:var(--danger)" onclick="askEmptyTrash()">רוקן את סל המחזור</button>';
+  app.innerHTML=h;
+}
+function play(id){
+  const v=VIDEOS.find(function(x){return x.id===id;});if(!v)return;
+  playingId=id;
+  const p=S.plays[id]||{count:0,last:null};p.count++;p.last=Date.now();S.plays[id]=p;
+  S.events.push({id:id,type:"play",hour:hourNow()});S.events=S.events.slice(-500);save();
+  renderPlayer(v);
+}
+function renderPlayer(v){
+  const why=scoreVideo(v,hourNow()).why;
+  const fav=S.favs.indexOf(v.id)>=0;
+  const shareText=encodeURIComponent("מוטיבציה והשראה, סרטון בעברית: "+v.title+"\n"+watchUrl(v));
+  layer.innerHTML='<div class="overlay" role="dialog" aria-modal="true" aria-label="נגן: '+esc(v.title)+'"><div class="sheet">'
+    +'<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><div style="min-width:0">'
+    +'<h2 style="line-height:1.35">'+esc(v.title)+'</h2><p class="meta">'+esc(v.author)+" · "+CATEGORY_LABEL[v.category]+" · "+esc(duration(v))+"</p></div>"
+    +'<button type="button" class="iconbtn" aria-label="סגור נגן" onclick="closePlayer()" style="flex-shrink:0;font-weight:700">✕</button></div>'
+    +'<div class="frame"><iframe title="'+esc(v.title)+'" src="https://www.youtube.com/embed/'+v.youtubeId+'?autoplay=1&rel=0&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    +'<p class="dim small">הניגון דרך יוטיוב, וייתכן שתופיע פרסומת של יוטיוב - זה תלוי ביוטיוב, לא באפליקציה. <a href="'+watchUrl(v)+'" target="_blank" rel="noopener noreferrer" style="font-weight:700">פתח במקור ביוטיוב</a></p>'
+    +'<p class="why" style="font-size:16px">למה הוצע לי: '+esc(why.join(" · "))+"</p>"
+    +'<div class="vrow">'+starsHtml(v)
+    +'<button type="button" class="bigbtn" style="padding:10px 16px" aria-pressed="'+fav+'" onclick="toggleFav('+v.id+')">'+(fav?"❤️ במועדפים":"🤍 הוסף למועדפים")+"</button></div>"
+    +'<div class="grid2"><button type="button" class="bigbtn primary" onclick="surprise()">🎲 הפתיע אותי שוב</button>'
+    +'<a class="wa" href="https://wa.me/?text='+shareText+'" target="_blank" rel="noopener noreferrer">שתף בוואטסאפ</a>'
+    +'<button type="button" class="bigbtn" onclick="skipPlaying()">לא מתאים, דלג</button>'
+    +'<button type="button" class="bigbtn" onclick="closePlayer()">חזרה</button></div>'
+    +"</div></div>";
+}
+function closePlayer(){playingId=null;layer.innerHTML="";render();}
+function skipPlaying(){
+  if(playingId!=null){S.skips[playingId]=(S.skips[playingId]||0)+1;
+    S.events.push({id:playingId,type:"skip",hour:hourNow()});save();}
+  playingId=null;layer.innerHTML="";render();
+  toast("דילגנו. המוח למד שזה פחות מתאים");
+}
+function surprise(){
+  const list=activeVideos();if(!list.length)return;
+  const weighted=list.map(function(v){return{video:v,weight:Math.max(2,scoreVideo(v,hourNow()).score)};});
+  const total=weighted.reduce(function(s,w){return s+w.weight;},0);
+  let pick=Math.random()*total;
+  for(let i=0;i<weighted.length;i++){pick-=weighted[i].weight;if(pick<=0){play(weighted[i].video.id);return;}}
+  play(weighted[weighted.length-1].video.id);
+}
+function setStars(id,n){
+  const cur=S.stars[id]||0;const next=cur===n?0:n;
+  if(next===0)delete S.stars[id];else S.stars[id]=next;
+  if(next>0){S.events.push({id:id,type:"star",hour:hourNow()});S.events=S.events.slice(-500);}
+  save();
+  if(playingId===id){const v=VIDEOS.find(function(x){return x.id===id;});if(v)renderPlayer(v);}
+  render();
+}
+function toggleFav(id){
+  const i=S.favs.indexOf(id);
+  if(i>=0)S.favs.splice(i,1);
+  else{S.favs.push(id);S.events.push({id:id,type:"favorite",hour:hourNow()});S.events=S.events.slice(-500);}
+  save();
+  if(playingId===id){const v=VIDEOS.find(function(x){return x.id===id;});if(v)renderPlayer(v);}
+  render();
+}
+let pendingDelete=null;
+function askDelete(id){
+  const v=VIDEOS.find(function(x){return x.id===id;});if(!v)return;
+  pendingDelete=id;
+  layer.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="אישור מחיקה"><div class="box">'
+    +'<p style="font-size:20px;font-weight:800;margin:0">למחוק את הסרטון?</p>'
+    +'<p class="dim">'+esc(v.title)+'</p><p class="dim small">הוא יעבור לסל המחזור ואפשר לשחזר אותו משם.</p>'
+    +'<div class="grid2"><button type="button" class="bigbtn" onclick="cancelDelete()">ביטול</button>'
+    +'<button type="button" class="bigbtn danger" onclick="doDelete()">מחק</button></div></div></div>';
+}
+function cancelDelete(){pendingDelete=null;layer.innerHTML="";}
+function doDelete(){
+  const id=pendingDelete;pendingDelete=null;layer.innerHTML="";
+  if(id==null)return;
+  if(S.trashed.indexOf(id)<0)S.trashed.push(id);
+  save();render();
+  toast("הסרטון עבר לסל המחזור",id);
+}
+function undoDelete(id){
+  S.trashed=S.trashed.filter(function(x){return x!==id;});save();hideToast();render();
+}
+function restoreVideo(id){
+  S.trashed=S.trashed.filter(function(x){return x!==id;});save();render();
+  toast("הסרטון שוחזר");
+}
+function deleteForever(id){
+  if(S.gone.indexOf(id)<0)S.gone.push(id);
+  S.trashed=S.trashed.filter(function(x){return x!==id;});
+  save();render();toast("נמחק לצמיתות");
+}
+function askEmptyTrash(){
+  layer.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="אישור ריקון סל המחזור"><div class="box">'
+    +'<p style="font-weight:800;margin:0">למחוק הכול לצמיתות? אי אפשר לשחזר אחר כך.</p>'
+    +'<div class="grid2"><button type="button" class="bigbtn" onclick="layer.innerHTML=\'\'">ביטול</button>'
+    +'<button type="button" class="bigbtn danger" onclick="emptyTrash()">מחק הכול</button></div></div></div>';
+}
+function emptyTrash(){
+  VIDEOS.forEach(function(v){if(isTrashed(v)&&!isGone(v))S.gone.push(v.id);});
+  S.trashed=[];save();layer.innerHTML="";render();toast("סל המחזור רוקן");
+}
+let toastTimer=null;
+function toast(text,undoId){
+  hideToast();
+  const d=document.createElement("div");d.className="toast";d.id="toast";d.setAttribute("role","status");
+  d.innerHTML="<span>"+esc(text)+"</span>"+(undoId!=null?'<button type="button" onclick="undoDelete('+undoId+')">ביטול מחיקה</button>':"");
+  document.body.appendChild(d);
+  toastTimer=setTimeout(hideToast,9000);
+}
+function hideToast(){
+  const t=document.getElementById("toast");if(t)t.remove();
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null;}
+}
+function exportBackup(){
+  S.lastBackupAt=new Date().toISOString();save();
+  const payload={app:"מוטיבציה והשראה",version:VERSION,exportedAt:S.lastBackupAt,state:S};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="motivation-inspiration-backup.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  toast("הגיבוי ירד למכשיר ✓");renderMore();
+}
+function importBackup(input){
+  const file=input.files&&input.files[0];input.value="";
+  if(!file)return;
+  file.text().then(function(text){
+    try{
+      const parsed=JSON.parse(text);
+      const st=parsed&&parsed.state?parsed.state:parsed;
+      if(!st||typeof st!=="object"||!st.prefs)throw new Error("bad");
+      const base={stars:{},favs:[],trashed:[],gone:[],plays:{},skips:{},events:[],prefs:JSON.parse(JSON.stringify(DEFAULT_PREFS)),lastBackupAt:null};
+      S=Object.assign(base,st,{prefs:Object.assign(JSON.parse(JSON.stringify(DEFAULT_PREFS)),st.prefs||{})});
+      prefsDraft=null;save();render();
+      toast("הגיבוי שוחזר ✓");
+    }catch(e){toast("השחזור לא הצליח, בדוק את הקובץ");}
+  }).catch(function(){toast("השחזור לא הצליח, בדוק את הקובץ");});
+}
+render();
+
+</script>
+</body>
+</html>
