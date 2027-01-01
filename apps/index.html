@@ -34,8 +34,8 @@ dialog{border:2px solid var(--border);border-radius:24px;background:var(--bg);co
 <body>
 <main>
 <header>
-<h1>ספריית האפליקציות של אבי · גרסה 1.0.1 · 01.01.2027 · שעה <span id="clock"></span></h1>
-<p class="dim" style="text-align:center;margin:4px 0">פורסם 01.01.2027 בשעה 17:59 · כתובת קבועה להעתקה:</p>
+<h1>ספריית האפליקציות של אבי · גרסה 1.0.2 · 01.01.2027 · שעה <span id="clock"></span></h1>
+<p class="dim" style="text-align:center;margin:4px 0">פורסם 01.01.2027 בשעה 19:35 · כתובת קבועה להעתקה:</p>
 <p class="url card" style="text-align:center">https://avi7756-design.github.io/avi-sites/apps/</p>
 <div class="row" style="justify-content:center"><button class="btn" id="copySelf">העתק כתובת</button></div>
 </header>
@@ -45,11 +45,11 @@ dialog{border:2px solid var(--border);border-radius:24px;background:var(--bg);co
 <nav aria-label="ניווט ראשי"><div class="inner" id="nav"></div></nav>
 <dialog id="editDlg"></dialog>
 <script>
-const LIB_VERSION="1.0.1", LIB_STAMP="01.01.2027 · 17:59";
-const DEPTS=["בישול ואוכל","נפש ורוגע","למידה וחשיבה","כלים ועזרה","קניות ומכירות","אחר"];
-const COLORS={"בישול ואוכל":"#c2410c","נפש ורוגע":"#0f766e","למידה וחשיבה":"#6d28d9","כלים ועזרה":"#1d4ed8","קניות ומכירות":"#be185d","אחר":"#5b6b8c"};
+const LIB_VERSION="1.0.2", LIB_STAMP="01.01.2027 · 19:35";
+const DEPTS=["בישול ואוכל","נפש ורוגע","למידה וחשיבה","נסיעות ונופש","כלים ועזרה","קניות ומכירות","אחר"];
+const COLORS={"בישול ואוכל":"#c2410c","נפש ורוגע":"#0f766e","למידה וחשיבה":"#6d28d9","נסיעות ונופש":"#0369a1","כלים ועזרה":"#1d4ed8","קניות ומכירות":"#be185d","אחר":"#5b6b8c"};
 const SEED=[
-{key:"kitchen",name:"המטבח של אבי",department:"בישול ואוכל",description:"מתכונים, מלאי וקניות לפי הטעמים של אבי.",syllabus:"מתכונים לפי מחלקות · מלאי בבית ומה חסר · חזרתי מקניות, צלם · שאל אותי באמצע בישול · קניות לפי מקום עם כמויות",publicVersion:"4.8.8",privateVersion:"4.8.9",versionNote:"ציבורי 4.8.8 מ-31.12.2026 · פרטי 4.8.9 מ-31.12.2026 בשעה 23:14, ממתין לאישור פרסום",url:"https://avi7756-design.github.io/avi-kitchen-app/",visibility:"public"},
+{key:"kitchen",name:"המטבח של אבי",department:"בישול ואוכל",description:"מתכונים, מלאי וקניות לפי הטעמים של אבי. 144 מתכונים.",syllabus:"מתכונים לפי מחלקות · מלאי בבית ומה חסר · חזרתי מקניות, צלם · שאל אותי באמצע בישול · קניות לפי מקום עם כמויות · 144 מתכונים · שניצל עוף ביתי פריך",publicVersion:"4.8.9",privateVersion:null,versionNote:"ציבורי 4.8.9 מ-01.01.2027 בשעה 19:08 · 144 מתכונים · שניצל עוף ביתי פריך פעם אחת",url:"https://avi7756-design.github.io/avi-kitchen-app/",visibility:"public"},
 {key:"restaurants",name:"המסעדות של אבי",department:"בישול ואוכל",description:"מסעדות בקריות ובדיקת מסעדה עם המלצת חבר.",syllabus:"רשימת מסעדות · בדוק מסעדה והמלצת חבר · בחירות של אבי",publicVersion:"1.1",privateVersion:null,versionNote:"ציבורי 1.1",url:"https://avi7756-design.github.io/avi-sites/restaurants/",visibility:"public"},
 {key:"meditation",name:"מדיטציה ומוזיקה",department:"נפש ורוגע",description:"מדיטציה בעברית ומוזיקה, נגן לי עכשיו וללילה.",syllabus:"נגן לי עכשיו · מחלקות וכוכבים · חיפוש עברי · הפתיע אותי · הרצאות על הנפש · ללילה · הוסף קישור",publicVersion:"2.4.0",privateVersion:null,versionNote:"ציבורי 2.4.0 מ-31.12.2026",url:"https://avi7756-design.github.io/meditation-music-app/",visibility:"public"},
 {key:"motivation",name:"מוטיבציה והשראה",department:"נפש ורוגע",description:"סרטוני מוטיבציה והשראה בעברית.",syllabus:"45 סרטונים בעברית במחלקות · נגן לי עכשיו · למה הוצע לי · חיפוש עברי · הפתיע אותי · כוכבים",publicVersion:"1.1.0",privateVersion:null,versionNote:"ציבורי 1.1.0 מ-31.12.2026",url:"https://avi7756-design.github.io/avi-sites/motivation/",visibility:"public"},
@@ -57,12 +57,21 @@ const SEED=[
 {key:"links",name:"אתרים וקישורים חשובים",department:"למידה וחשיבה",description:"כל הקישורים החשובים מסודרים לפי קטגוריות, עם סילבוס.",syllabus:"קישורים לפי קטגוריות · סילבוס · חיפוש עברי · כוכבים · הוסף קישור עם הצעה אוטומטית",publicVersion:"1.0.0",privateVersion:"1.0.1",versionNote:"ציבורי 1.0.0 מ-31.12.2026 · פרטי 1.0.1",url:"https://avi7756-design.github.io/avi-sites/links/",visibility:"public"},
 {key:"gifts",name:"המתנות של אבי",department:"כלים ועזרה",description:"מעקב אחרי מתנות ומדריכים מיוצרים, עם מילת קוד.",syllabus:"צעד אחד בכל פעם · מילת קוד להעתקה · מעקב עד קבלת המדריך באישור אבי",publicVersion:null,privateVersion:null,versionNote:"פרטי בלבד, בלי פרסום",url:null,visibility:"private"},
 {key:"mail-guide",name:"מדריך למייל",department:"כלים ועזרה",description:"מדריך התקנה ושימוש במייל באייפון.",syllabus:"התקנה באייפון · הכנת בקשה להעתקה",publicVersion:null,privateVersion:null,versionNote:"פרטי · ציבורי ממתין לאישור פרסום",url:null,visibility:"pending"},
-{key:"secondhand",name:"מכירות יד שנייה של אבי",department:"קניות ומכירות",description:"ניהול מכירות יד שנייה: מודעות, קונים והצעות.",syllabus:"טיוטת מודעה לאישור · מחיר מינימלי פרטי · קונים והצעות · אישורים",publicVersion:null,privateVersion:"1.1",versionNote:"פרטי בלבד · גרסה 1.1 מ-24.12.2026",url:null,visibility:"private"}
+{key:"secondhand",name:"מכירות יד שנייה של אבי",department:"קניות ומכירות",description:"ניהול מכירות יד שנייה: מודעות, קונים והצעות.",syllabus:"טיוטת מודעה לאישור · מחיר מינימלי פרטי · קונים והצעות · אישורים",publicVersion:null,privateVersion:"1.1",versionNote:"פרטי בלבד · גרסה 1.1 מ-24.12.2026",url:null,visibility:"private"},
+{key:"vacation",name:"הנופש של אבי - מיוז",department:"נסיעות ונופש",description:"תכנון, השוואה וניהול חופשות בעברית. פרטית בלבד, אין קישור ציבורי.",syllabus:"תכנון והשוואת חופשות בעברית · 1-3 נוסעים · אתונה/בודפשט/רומא · תקציב · הכנות · SOS",publicVersion:null,privateVersion:"1.0.0",versionNote:"פרטי בלבד · גרסה 1.0.0 מ-01.01.2027 בשעה 19:22 · אין קישור ציבורי",url:null,visibility:"private"}
 ];
 const LS="aviAppsLibrary.v1";
 let state;
 function defaultState(){return{apps:SEED.map((a,i)=>({...a,id:i+1,rating:null,ratingReason:"",starred:false,opens:0,lastOpenedAt:null,deletedAt:null})),prefs:{theme:"auto",fontScale:"large",sortMode:"department",showFilter:"all",confirmDelete:true}}}
-function load(){try{const raw=localStorage.getItem(LS);if(raw){const p=JSON.parse(raw);if(p&&Array.isArray(p.apps))return p}}catch(e){}return defaultState()}
+function migrate(p){if(p.libVersion==="1.0.2")return p;
+ const seedK=SEED.find(a=>a.key==="kitchen"),seedV=SEED.find(a=>a.key==="vacation");
+ const k=p.apps.find(a=>a.key==="kitchen"||a.name==="המטבח של אבי");
+ if(k&&seedK)Object.assign(k,{description:seedK.description,syllabus:seedK.syllabus,publicVersion:seedK.publicVersion,privateVersion:seedK.privateVersion,versionNote:seedK.versionNote,url:seedK.url,visibility:seedK.visibility});
+ else if(seedK)p.apps.unshift({...seedK,id:Math.max(0,...p.apps.map(a=>a.id||0))+1,rating:null,ratingReason:"",starred:false,opens:0,lastOpenedAt:null,deletedAt:null});
+ if(seedV&&!p.apps.some(a=>a.key==="vacation"||a.name==="הנופש של אבי - מיוז"))
+  p.apps.push({...seedV,id:Math.max(0,...p.apps.map(a=>a.id||0))+1,rating:null,ratingReason:"",starred:false,opens:0,lastOpenedAt:null,deletedAt:null});
+ p.libVersion="1.0.2";return p}
+function load(){try{const raw=localStorage.getItem(LS);if(raw){const p=JSON.parse(raw);if(p&&Array.isArray(p.apps))return migrate(p)}}catch(e){}const d=defaultState();d.libVersion="1.0.2";return d}
 state=load();
 let saveOk=true;
 function save(){try{const s=JSON.stringify(state);localStorage.setItem(LS,s);saveOk=localStorage.getItem(LS)===s}catch(e){saveOk=false}if(!saveOk)say("אזהרה: השמירה במכשיר לא אומתה. צור גיבוי במסך גיבוי.");applyPrefs()}
@@ -127,7 +136,7 @@ function renderSyllabus(el){let h='<h2>סילבוס הספרייה</h2><p class=
  el.innerHTML=h}
 function normUrl(u){try{const x=new URL(u.trim());["si","utm_source","utm_medium","utm_campaign"].forEach(p=>x.searchParams.delete(p));return(x.origin+x.pathname.replace(/\/+$/,"")+x.search).toLowerCase()}catch(e){return u.trim().toLowerCase().replace(/\/+$/,"")}}
 function findDup(name,url,excludeId){const n=name.trim().replace(/\s+/g," ").toLowerCase();const nu=url?normUrl(url):null;return liveApps().find(a=>a.id!==excludeId&&(a.name.trim().replace(/\s+/g," ").toLowerCase()===n||(nu&&a.url&&normUrl(a.url)===nu)))||null}
-function suggestFor(name,url,desc){const t=name+" "+desc;const dept=/מטבח|מתכון|אוכל|מסעד|בישול/.test(t)?"בישול ואוכל":/מדיטציה|מוזיקה|מוטיבציה|רוגע|נפש/.test(t)?"נפש ורוגע":/פילוסופיה|ספר|לימוד|קישור|אתר/.test(t)?"למידה וחשיבה":/מכיר|קני|יד שנייה|מחיר/.test(t)?"קניות ומכירות":/מייל|מדריך|עזרה|כלי/.test(t)?"כלים ועזרה":"אחר";return{department:dept,rating:3,reason:"הוצע לפי מילות המפתח בשם ובתיאור, במכשיר בלבד. אפשר לשנות לפני האישור.",syllabus:desc||name}}
+function suggestFor(name,url,desc){const t=name+" "+desc;const dept=/מטבח|מתכון|אוכל|מסעד|בישול/.test(t)?"בישול ואוכל":/מדיטציה|מוזיקה|מוטיבציה|רוגע|נפש/.test(t)?"נפש ורוגע":/פילוסופיה|ספר|לימוד|קישור|אתר/.test(t)?"למידה וחשיבה":/נופש|חופשה|טיול|נסיע|מלון|טיסה/.test(t)?"נסיעות ונופש":/מכיר|קני|יד שנייה|מחיר/.test(t)?"קניות ומכירות":/מייל|מדריך|עזרה|כלי/.test(t)?"כלים ועזרה":"אחר";return{department:dept,rating:3,reason:"הוצע לפי מילות המפתח בשם ובתיאור, במכשיר בלבד. אפשר לשנות לפני האישור.",syllabus:desc||name}}
 function renderAdd(el){el.innerHTML='<h2>הוסף אפליקציה או קישור</h2><p class="dim">כתוב שם וכתובת, ותקבל הצעה אוטומטית למחלקה ודירוג. אישור בלחיצה אחת, בלי כפילות. נשמר במכשיר בלבד.</p>'
 +'<div class="grid"><label>שם<input id="addName" placeholder="למשל: המתכונים של שבת"></label><p id="addErr" style="color:var(--red);font-weight:700"></p>'
 +'<label>כתובת, אם יש<input id="addUrl" dir="ltr" style="text-align:left" placeholder="https://…"></label>'
