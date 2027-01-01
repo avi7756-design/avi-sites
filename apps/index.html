@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="האפליקציות של אבי">
+<title>ספריית האפליקציות של אבי</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap');
+:root{color-scheme:light;--bg:#f6f7fb;--surface:#fff;--surface2:#eef1f8;--text:#17203a;--dim:#5b6b8c;--border:#d9e0ef;--accent:#1d4ed8;--on-accent:#fff;--gold:#b45309;--green:#15803d;--red:#b91c1c}
+[data-theme="dark"]{color-scheme:dark;--bg:#0d1220;--surface:#182036;--surface2:#212c47;--text:#eef2fb;--dim:#a7b4cf;--border:#2c3a5c;--accent:#5b8cff;--on-accent:#0d1220;--gold:#f0b35e;--green:#4ade80;--red:#f87171}
+@media (prefers-color-scheme:dark){[data-theme="auto"]{color-scheme:dark;--bg:#0d1220;--surface:#182036;--surface2:#212c47;--text:#eef2fb;--dim:#a7b4cf;--border:#2c3a5c;--accent:#5b8cff;--on-accent:#0d1220;--gold:#f0b35e;--green:#4ade80;--red:#f87171}}
+*{box-sizing:border-box}body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 150px}
+button,input,select,textarea{font:inherit;min-height:44px}button{cursor:pointer}
+.btn{border:0;border-radius:16px;padding:12px 20px;font-weight:800;background:var(--surface2);color:var(--text)}
+.btn-accent{background:var(--accent);color:var(--on-accent)}.btn-green{background:var(--green);color:#fff}.btn-red{background:var(--red);color:#fff}
+.chip{border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--surface);color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:16px}
+input,select,textarea{width:100%;border-radius:16px;padding:12px;border:2px solid var(--border);background:var(--surface);color:var(--text)}
+label{display:grid;gap:4px;font-weight:700}.grid{display:grid;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dim{color:var(--dim)}.small{font-size:.85em}.url{direction:ltr;text-align:left;word-break:break-all;font-weight:700;user-select:all}
+nav{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+nav .inner{max-width:760px;margin:0 auto;display:flex;gap:6px}
+nav button{flex:1;border:0;border-radius:16px;padding:10px 4px;font-weight:800;background:var(--surface2);color:var(--text);font-size:.9em}
+nav button.active{background:var(--accent);color:var(--on-accent)}
+h1{font-size:1.15em;text-align:center;margin:4px 0}h2{font-size:1.4em}
+.badge{border-radius:999px;padding:2px 12px;font-size:.85em;font-weight:700;background:var(--surface2)}
+dialog{border:2px solid var(--border);border-radius:24px;background:var(--bg);color:var(--text);max-width:640px;width:calc(100% - 24px);max-height:90vh;overflow:auto}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}.cards{display:grid;gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>ספריית האפליקציות של אבי · גרסה 1.0.1 · 01.01.2027 · שעה <span id="clock"></span></h1>
+<p class="dim" style="text-align:center;margin:4px 0">פורסם 01.01.2027 בשעה 17:59 · כתובת קבועה להעתקה:</p>
+<p class="url card" style="text-align:center">https://avi7756-design.github.io/avi-sites/apps/</p>
+<div class="row" style="justify-content:center"><button class="btn" id="copySelf">העתק כתובת</button></div>
+</header>
+<div id="notice" class="card" role="status" style="display:none;margin-top:12px"></div>
+<section id="view"></section>
+</main>
+<nav aria-label="ניווט ראשי"><div class="inner" id="nav"></div></nav>
+<dialog id="editDlg"></dialog>
+<script>
+const LIB_VERSION="1.0.1", LIB_STAMP="01.01.2027 · 17:59";
+const DEPTS=["בישול ואוכל","נפש ורוגע","למידה וחשיבה","כלים ועזרה","קניות ומכירות","אחר"];
+const COLORS={"בישול ואוכל":"#c2410c","נפש ורוגע":"#0f766e","למידה וחשיבה":"#6d28d9","כלים ועזרה":"#1d4ed8","קניות ומכירות":"#be185d","אחר":"#5b6b8c"};
+const SEED=[
+{key:"kitchen",name:"המטבח של אבי",department:"בישול ואוכל",description:"מתכונים, מלאי וקניות לפי הטעמים של אבי.",syllabus:"מתכונים לפי מחלקות · מלאי בבית ומה חסר · חזרתי מקניות, צלם · שאל אותי באמצע בישול · קניות לפי מקום עם כמויות",publicVersion:"4.8.8",privateVersion:"4.8.9",versionNote:"ציבורי 4.8.8 מ-31.12.2026 · פרטי 4.8.9 מ-31.12.2026 בשעה 23:14, ממתין לאישור פרסום",url:"https://avi7756-design.github.io/avi-kitchen-app/",visibility:"public"},
+{key:"restaurants",name:"המסעדות של אבי",department:"בישול ואוכל",description:"מסעדות בקריות ובדיקת מסעדה עם המלצת חבר.",syllabus:"רשימת מסעדות · בדוק מסעדה והמלצת חבר · בחירות של אבי",publicVersion:"1.1",privateVersion:null,versionNote:"ציבורי 1.1",url:"https://avi7756-design.github.io/avi-sites/restaurants/",visibility:"public"},
+{key:"meditation",name:"מדיטציה ומוזיקה",department:"נפש ורוגע",description:"מדיטציה בעברית ומוזיקה, נגן לי עכשיו וללילה.",syllabus:"נגן לי עכשיו · מחלקות וכוכבים · חיפוש עברי · הפתיע אותי · הרצאות על הנפש · ללילה · הוסף קישור",publicVersion:"2.4.0",privateVersion:null,versionNote:"ציבורי 2.4.0 מ-31.12.2026",url:"https://avi7756-design.github.io/meditation-music-app/",visibility:"public"},
+{key:"motivation",name:"מוטיבציה והשראה",department:"נפש ורוגע",description:"סרטוני מוטיבציה והשראה בעברית.",syllabus:"45 סרטונים בעברית במחלקות · נגן לי עכשיו · למה הוצע לי · חיפוש עברי · הפתיע אותי · כוכבים",publicVersion:"1.1.0",privateVersion:null,versionNote:"ציבורי 1.1.0 מ-31.12.2026",url:"https://avi7756-design.github.io/avi-sites/motivation/",visibility:"public"},
+{key:"philosophy",name:"פילוסופיה של אבי",department:"למידה וחשיבה",description:"הוגים, ספרים ושיעורים קצרים בעברית פשוטה.",syllabus:"מחלקות לפי הוגים · למד אותי עכשיו · ספרים ושאל על ספר · TED · חיפוש עברי · שיעור יומי · יומן חשיבה · מסלולי לימוד",publicVersion:"1.1.1",privateVersion:null,versionNote:"ציבורי 1.1.1 מ-01.01.2027 בשעה 13:59",url:"https://avi7756-design.github.io/avi-sites/philosophy/",visibility:"public"},
+{key:"links",name:"אתרים וקישורים חשובים",department:"למידה וחשיבה",description:"כל הקישורים החשובים מסודרים לפי קטגוריות, עם סילבוס.",syllabus:"קישורים לפי קטגוריות · סילבוס · חיפוש עברי · כוכבים · הוסף קישור עם הצעה אוטומטית",publicVersion:"1.0.0",privateVersion:"1.0.1",versionNote:"ציבורי 1.0.0 מ-31.12.2026 · פרטי 1.0.1",url:"https://avi7756-design.github.io/avi-sites/links/",visibility:"public"},
+{key:"gifts",name:"המתנות של אבי",department:"כלים ועזרה",description:"מעקב אחרי מתנות ומדריכים מיוצרים, עם מילת קוד.",syllabus:"צעד אחד בכל פעם · מילת קוד להעתקה · מעקב עד קבלת המדריך באישור אבי",publicVersion:null,privateVersion:null,versionNote:"פרטי בלבד, בלי פרסום",url:null,visibility:"private"},
+{key:"mail-guide",name:"מדריך למייל",department:"כלים ועזרה",description:"מדריך התקנה ושימוש במייל באייפון.",syllabus:"התקנה באייפון · הכנת בקשה להעתקה",publicVersion:null,privateVersion:null,versionNote:"פרטי · ציבורי ממתין לאישור פרסום",url:null,visibility:"pending"},
+{key:"secondhand",name:"מכירות יד שנייה של אבי",department:"קניות ומכירות",description:"ניהול מכירות יד שנייה: מודעות, קונים והצעות.",syllabus:"טיוטת מודעה לאישור · מחיר מינימלי פרטי · קונים והצעות · אישורים",publicVersion:null,privateVersion:"1.1",versionNote:"פרטי בלבד · גרסה 1.1 מ-24.12.2026",url:null,visibility:"private"}
+];
+const LS="aviAppsLibrary.v1";
+let state;
+function defaultState(){return{apps:SEED.map((a,i)=>({...a,id:i+1,rating:null,ratingReason:"",starred:false,opens:0,lastOpenedAt:null,deletedAt:null})),prefs:{theme:"auto",fontScale:"large",sortMode:"department",showFilter:"all",confirmDelete:true}}}
+function load(){try{const raw=localStorage.getItem(LS);if(raw){const p=JSON.parse(raw);if(p&&Array.isArray(p.apps))return p}}catch(e){}return defaultState()}
+state=load();
+let saveOk=true;
+function save(){try{const s=JSON.stringify(state);localStorage.setItem(LS,s);saveOk=localStorage.getItem(LS)===s}catch(e){saveOk=false}if(!saveOk)say("אזהרה: השמירה במכשיר לא אומתה. צור גיבוי במסך גיבוי.");applyPrefs()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function say(m,undoId){const n=document.getElementById("notice");n.style.display="block";n.innerHTML="<b>"+esc(m)+"</b> "+(undoId?'<button class="btn btn-accent" onclick="restoreApp('+undoId+')">בטל</button>':"")+' <button class="btn" onclick="document.getElementById(\'notice\').style.display=\'none\'">סגור</button>';window.scrollTo({top:0,behavior:"smooth"})}
+function applyPrefs(){document.documentElement.dataset.theme=state.prefs.theme;document.body.style.fontSize=state.prefs.fontScale==="xlarge"?"20px":state.prefs.fontScale==="large"?"18px":"16px"}
+function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}
+setInterval(tick,20000);tick();
+document.getElementById("copySelf").onclick=()=>copyText("https://avi7756-design.github.io/avi-sites/apps/","כתובת הספרייה");
+async function copyText(t,label){try{await navigator.clipboard.writeText(t);say("הועתק: "+label)}catch(e){say("ההעתקה לא הצליחה. סמן את הטקסט והעתק ידנית.")}}
+let view="home",query="",deptFilter="הכול",whyId=null,suggestion=null;
+const VIEWS=[["home","בית"],["syllabus","סילבוס"],["add","הוסף"],["prefs","העדפות"],["trash","סל"],["backup","גיבוי"]];
+function renderNav(){const trashN=state.apps.filter(a=>a.deletedAt).length;document.getElementById("nav").innerHTML=VIEWS.map(([v,l])=>'<button class="'+(view===v?"active":"")+'" onclick="go(\''+v+'\')">'+l+(v==="trash"&&trashN?" ("+trashN+")":"")+"</button>").join("")}
+function go(v){view=v;render()}
+function visLabel(v){return v==="public"?"ציבורי":v==="pending"?"ממתין לאישור פרסום":"פרטי בלבד"}
+function liveApps(){return state.apps.filter(a=>!a.deletedAt)}
+function summary(){const apps=liveApps();const by={};apps.forEach(a=>by[a.department]=(by[a.department]||0)+1);const pub=apps.filter(a=>a.visibility==="public").length;return apps.length+" אפליקציות · "+pub+" ציבוריות · "+(apps.length-pub)+" פרטיות או ממתינות · "+apps.filter(a=>a.starred).length+" עם כוכב. "+Object.entries(by).map(([d,n])=>d+": "+n).join(" · ")}
+function why(a){const r=[];if(a.starred)r.push("סימנת אותה בכוכב");if(a.opens>0)r.push("פתחת אותה "+a.opens+" פעמים מהספרייה");const d=liveApps().filter(x=>x.department===a.department).reduce((s,x)=>s+x.opens,0);if(d>0&&!a.opens)r.push("אתה פותח הרבה ממחלקת "+a.department);if(a.rating)r.push("דירוג "+a.rating+"/5"+(a.ratingReason?": "+a.ratingReason:""));if(!r.length)r.push("עדיין לא פתחת אותה מהספרייה, אז היא מוצעת לפי המחלקה שלה");return r.join(" · ")}
+function card(a){const c=COLORS[a.department]||"var(--accent)";return '<article class="card" style="border-top:6px solid '+c+'">'
++'<div class="row"><h3 style="flex:1;margin:0;font-size:1.2em">'+esc(a.name)+'</h3><button class="btn" aria-label="כוכב על '+esc(a.name)+'" onclick="toggleStar('+a.id+')" style="color:var(--gold);font-size:1.4em">'+(a.starred?"★":"☆")+'</button></div>'
++'<p class="row"><span class="badge" style="background:'+c+';color:#fff">'+esc(a.department)+'</span><span class="badge">'+visLabel(a.visibility)+'</span>'+(a.rating?'<span class="badge">דירוג '+a.rating+'/5</span>':"")+'</p>'
++'<p><b>'+(a.publicVersion?"ציבורי "+esc(a.publicVersion)+" ":"")+(a.privateVersion?"· פרטי "+esc(a.privateVersion):"")+(!a.publicVersion&&!a.privateVersion?"בלי מספר גרסה ידוע":"")+'</b></p>'
++(a.versionNote?'<p class="dim small">'+esc(a.versionNote)+'</p>':"")
++(a.description?'<p>'+esc(a.description)+'</p>':"")
++(a.syllabus?'<p class="dim small">סילבוס: '+esc(a.syllabus)+'</p>':"")
++(a.url?'<div class="card" style="background:var(--surface2)"><p class="url small">'+esc(a.url)+'</p><div class="row"><a class="btn btn-accent" style="text-decoration:none" target="_blank" rel="noreferrer" href="'+esc(a.url)+'" onclick="recordOpen('+a.id+')">פתח</a><button class="btn" onclick="copyText(\''+esc(a.url)+'\',\''+esc(a.name)+'\')">העתק כתובת</button></div></div>'
+:'<p class="card" style="background:var(--surface2)"><b>אין כתובת ציבורית. '+visLabel(a.visibility)+'.</b></p>')
++'<div class="row" style="margin-top:12px"><button class="btn" onclick="whyId=whyId==='+a.id+'?null:'+a.id+';render()">למה הוצע לי</button><button class="btn" onclick="editApp('+a.id+')">ערוך גרסה</button><button class="btn" style="color:var(--red)" onclick="askDelete('+a.id+')">מחק</button></div>'
++(whyId===a.id?'<p class="card" style="background:var(--surface2);margin-top:12px">'+esc(why(a))+'</p>':"")
++'</article>'}
+function renderHome(el){
+ let list=liveApps().filter(a=>{
+  if(deptFilter!=="הכול"&&a.department!==deptFilter)return false;
+  if(state.prefs.showFilter==="public"&&a.visibility!=="public")return false;
+  if(state.prefs.showFilter==="private"&&a.visibility==="public")return false;
+  if(!query.trim())return true;
+  const hay=a.name+" "+a.department+" "+a.description+" "+a.syllabus+" "+(a.publicVersion||"")+" "+(a.privateVersion||"");
+  return query.trim().split(/\s+/).every(p=>hay.includes(p))});
+ if(state.prefs.sortMode==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"he"));
+ if(state.prefs.sortMode==="starred")list=[...list].sort((a,b)=>Number(b.starred)-Number(a.starred));
+ if(state.prefs.sortMode==="recent")list=[...list].sort((a,b)=>String(b.lastOpenedAt||"").localeCompare(String(a.lastOpenedAt||"")));
+ const suggested=[...liveApps()].sort((a,b)=>(b.opens*2+(b.starred?5:0)+(b.rating||0))-(a.opens*2+(a.starred?5:0)+(a.rating||0))).slice(0,3);
+ let h='<label style="margin-top:16px">חיפוש בעברית<input id="q" value="'+esc(query)+'" placeholder="חפש אפליקציה, למשל: מטבח, פילוסופיה, גרסה…" oninput="query=this.value;renderHomeKeep()"></label>';
+ h+='<div class="row" style="margin-top:12px">'+["הכול",...DEPTS].map(d=>'<button class="chip" style="'+(deptFilter===d?"background:"+(COLORS[d]||"var(--accent)")+";color:#fff":"")+'" onclick="deptFilter=\''+d+'\';render()">'+d+'</button>').join("")+'</div>';
+ if(!query&&deptFilter==="הכול"&&suggested.length){h+='<h2>מוצע לך עכשיו</h2><p class="dim small">המוח הלומד מציע לפי כוכבים ופתיחות במכשיר הזה. לחץ "למה הוצע לי" בכל כרטיס.</p><div class="row">'+suggested.map(a=>'<button class="chip" onclick="query=\''+esc(a.name)+'\';render()">'+(a.starred?"★ ":"")+esc(a.name)+'</button>').join("")+'</div>'}
+ if(!list.length)h+='<p style="text-align:center;padding:32px 0">'+(liveApps().length?"לא נמצא כלום לחיפוש הזה. נסה חלק ממילה.":"הספרייה עדיין ריקה. הוסף אפליקציה ראשונה בכפתור הוסף.")+'</p>';
+ const order=[...DEPTS,...list.map(a=>a.department).filter(d=>!DEPTS.includes(d))];
+ [...new Set(order)].forEach(dept=>{const items=list.filter(a=>a.department===dept);if(!items.length)return;
+  h+='<section><h2><span style="display:inline-block;width:20px;height:20px;border-radius:6px;background:'+(COLORS[dept]||"var(--accent)")+'"></span> '+esc(dept)+' <span class="dim" style="font-size:.7em">('+items.length+')</span></h2><div class="cards grid">'+items.map(card).join("")+'</div></section>'});
+ h+='<section class="card" style="margin-top:32px"><h2 style="font-size:1.1em">בכנות, מה הגרסה הציבורית הזאת עושה ולא עושה</h2>'
+ +'<p>הנתונים נשמרים במכשיר בלבד, בדפדפן הזה. אין סנכרון מהפרטי: שינוי כאן לא עובר למרחב הפרטי, ושינוי בפרטי לא עובר לכאן.</p>'
+ +'<p>כל מי שיש לו את הקישור פותח את הספרייה בלי התחברות, ורואה גם את שמות האפליקציות הפרטיות והממתינות שמופיעות כאן.</p>'
+ +'<p>אין לי גישה לספריית התמונות באייפון שלך, ושום דבר ישן לא נמחק מהאייפון. מחיקה כאן מעבירה רק את הכרטיס לסל המחזור של הספרייה במכשיר הזה, ואפשר לבטל.</p>'
+ +'<p class="dim small">'+esc(summary())+' · גרסה '+LIB_VERSION+' · '+LIB_STAMP+'</p>'
+ +'<button class="btn" onclick="say(\'המודל רוענן: \'+summary())">רענן את כל המודל</button></section>';
+ el.innerHTML=h;
+}
+function renderHomeKeep(){const pos=document.getElementById("q");const v=pos?pos.selectionStart:null;render();const q=document.getElementById("q");if(q){q.focus();try{q.setSelectionRange(v,v)}catch(e){}}}
+function renderSyllabus(el){let h='<h2>סילבוס הספרייה</h2><p class="dim">כל האפליקציות לפי מחלקה, מה יש בכל אחת ובאיזו גרסה. לחץ שם כדי לראות את הכרטיס.</p>';
+ [...new Set([...DEPTS,...liveApps().map(a=>a.department)])].forEach(dept=>{const items=liveApps().filter(a=>a.department===dept);if(!items.length)return;
+ h+='<h3>'+esc(dept)+' ('+items.length+')</h3><div class="grid">'+items.map((a,i)=>'<button class="card" style="text-align:right;color:var(--text)" onclick="query=\''+esc(a.name)+'\';deptFilter=\'הכול\';go(\'home\')"><b>'+(i+1)+'. '+esc(a.name)+'</b> <span class="dim">· '+visLabel(a.visibility)+(a.publicVersion?" · ציבורי "+esc(a.publicVersion):"")+(a.privateVersion?" · פרטי "+esc(a.privateVersion):"")+'</span>'+(a.syllabus?'<span class="dim small" style="display:block;margin-top:4px">'+esc(a.syllabus)+'</span>':"")+'</button>').join("")+'</div>'});
+ el.innerHTML=h}
+function normUrl(u){try{const x=new URL(u.trim());["si","utm_source","utm_medium","utm_campaign"].forEach(p=>x.searchParams.delete(p));return(x.origin+x.pathname.replace(/\/+$/,"")+x.search).toLowerCase()}catch(e){return u.trim().toLowerCase().replace(/\/+$/,"")}}
+function findDup(name,url,excludeId){const n=name.trim().replace(/\s+/g," ").toLowerCase();const nu=url?normUrl(url):null;return liveApps().find(a=>a.id!==excludeId&&(a.name.trim().replace(/\s+/g," ").toLowerCase()===n||(nu&&a.url&&normUrl(a.url)===nu)))||null}
+function suggestFor(name,url,desc){const t=name+" "+desc;const dept=/מטבח|מתכון|אוכל|מסעד|בישול/.test(t)?"בישול ואוכל":/מדיטציה|מוזיקה|מוטיבציה|רוגע|נפש/.test(t)?"נפש ורוגע":/פילוסופיה|ספר|לימוד|קישור|אתר/.test(t)?"למידה וחשיבה":/מכיר|קני|יד שנייה|מחיר/.test(t)?"קניות ומכירות":/מייל|מדריך|עזרה|כלי/.test(t)?"כלים ועזרה":"אחר";return{department:dept,rating:3,reason:"הוצע לפי מילות המפתח בשם ובתיאור, במכשיר בלבד. אפשר לשנות לפני האישור.",syllabus:desc||name}}
+function renderAdd(el){el.innerHTML='<h2>הוסף אפליקציה או קישור</h2><p class="dim">כתוב שם וכתובת, ותקבל הצעה אוטומטית למחלקה ודירוג. אישור בלחיצה אחת, בלי כפילות. נשמר במכשיר בלבד.</p>'
++'<div class="grid"><label>שם<input id="addName" placeholder="למשל: המתכונים של שבת"></label><p id="addErr" style="color:var(--red);font-weight:700"></p>'
++'<label>כתובת, אם יש<input id="addUrl" dir="ltr" style="text-align:left" placeholder="https://…"></label>'
++'<label>תיאור קצר<input id="addDesc" placeholder="מה זה עושה, במילים שלך"></label>'
++'<button class="btn btn-accent" onclick="doSuggest()">הצע לי מחלקה ודירוג</button><div id="sugg"></div></div>'}
+function doSuggest(){const name=document.getElementById("addName").value.trim(),url=document.getElementById("addUrl").value.trim(),desc=document.getElementById("addDesc").value.trim();
+ if(!name){document.getElementById("addErr").textContent="כתוב שם קודם, ואז אציע מחלקה ודירוג.";return}
+ const dup=findDup(name,url);const box=document.getElementById("sugg");
+ if(dup){suggestion=null;box.innerHTML='<div class="card" style="border:2px solid var(--red)"><b style="color:var(--red)">כבר קיים בספרייה: '+esc(dup.name)+'. לא נוסיף כפילות.</b></div>';return}
+ suggestion={...suggestFor(name,url,desc),name,url,desc};
+ box.innerHTML='<div class="card" style="border:2px solid var(--accent)"><h3>ההצעה שלי</h3><p><b>מחלקה: '+suggestion.department+' · דירוג '+suggestion.rating+'/5</b></p><p class="dim">'+esc(suggestion.reason)+'</p><div class="grid">'
+ +'<label>מחלקה<select id="sDept">'+DEPTS.map(d=>'<option '+(d===suggestion.department?"selected":"")+'>'+d+'</option>').join("")+'</select></label>'
+ +'<label>שורת סילבוס, מה יש בפנים<input id="sSyl" value="'+esc(suggestion.syllabus)+'"></label>'
+ +'<label>מצב<select id="sVis"><option value="public" '+(url?"selected":"")+'>ציבורי</option><option value="private" '+(!url?"selected":"")+'>פרטי בלבד</option><option value="pending">ממתין לאישור פרסום</option></select></label>'
+ +'<button class="btn btn-green" onclick="doAdd()">אשר והוסף בלחיצה אחת</button></div></div>'}
+function doAdd(){if(!suggestion)return;const dup=findDup(suggestion.name,suggestion.url);if(dup){say("כבר קיים בספרייה: "+dup.name+". לא נוספה כפילות.");return}
+ const id=Math.max(0,...state.apps.map(a=>a.id))+1;
+ state.apps.push({id,key:"app-"+Date.now(),name:suggestion.name,department:document.getElementById("sDept").value,description:suggestion.desc,syllabus:document.getElementById("sSyl").value,publicVersion:null,privateVersion:null,versionNote:"",url:suggestion.url||null,visibility:document.getElementById("sVis").value,rating:suggestion.rating,ratingReason:suggestion.reason,starred:false,opens:0,lastOpenedAt:null,deletedAt:null});
+ suggestion=null;save();query="";go("home");say("נוסף. המודל רוענן: "+summary())}
+function renderPrefs(el){const p=state.prefs;const group=(label,key,opts)=>'<fieldset style="border:0;padding:0;margin-top:20px"><legend style="font-weight:800;font-size:1.1em">'+label+'</legend><div class="row" style="margin-top:8px">'+opts.map(([v,l])=>'<button class="chip" style="'+(p[key]===v?"background:var(--accent);color:var(--on-accent)":"")+'" onclick="state.prefs.'+key+'=\''+v+'\';render()">'+l+'</button>').join("")+'</div></fieldset>';
+ el.innerHTML='<h2>העדפות</h2><p class="dim">הכול בגלילה אחת. שנה מה שתרצה ולחץ שמור הכול. נשמר במכשיר בלבד.</p>'
+ +group("מראה","theme",[["auto","לפי המכשיר"],["light","בהיר"],["dark","כהה"]])
+ +group("גודל גופן","fontScale",[["normal","רגיל"],["large","גדול"],["xlarge","גדול מאוד"]])
+ +group("מיון בבית","sortMode",[["department","לפי מחלקה"],["name","לפי שם"],["recent","נפתח לאחרונה"],["starred","כוכבים קודם"]])
+ +group("מה להציג","showFilter",[["all","הכול"],["public","ציבורי בלבד"],["private","פרטי בלבד"]])
+ +'<label class="card row" style="margin-top:20px"><input type="checkbox" style="width:28px;height:28px" '+(p.confirmDelete?"checked":"")+' onchange="state.prefs.confirmDelete=this.checked"> שאל אותי לפני מחיקה לסל</label>'
+ +'<button class="btn btn-accent" style="width:100%;margin-top:24px;padding:16px" onclick="save();go(\'home\');say(\'ההעדפות נשמרו במכשיר.\')">שמור הכול</button>'}
+function renderTrash(el){const trash=state.apps.filter(a=>a.deletedAt);el.innerHTML='<h2>סל מחזור</h2>'+(trash.length?'<div class="grid">'+trash.map(a=>'<div class="card"><b>'+esc(a.name)+'</b><p class="dim">'+esc(a.department)+' · הועבר לסל '+esc(new Date(a.deletedAt).toLocaleString("he-IL"))+'</p><div class="row"><button class="btn btn-accent" onclick="restoreApp('+a.id+')">שחזר לספרייה</button><button class="btn" style="color:var(--red)" onclick="askPurge('+a.id+')">מחק לצמיתות</button></div></div>').join("")+'</div>':'<p>הסל ריק. שום דבר לא נמחק.</p>')}
+function renderBackup(el){const share="האפליקציות של אבי:\n\n"+liveApps().filter(a=>a.url).map(a=>a.name+(a.publicVersion?" "+a.publicVersion:"")+"\n"+a.url).join("\n\n");
+ el.innerHTML='<h2>גיבוי, שחזור ושיתוף</h2><h3>שיתוף בוואטסאפ</h3><p class="dim">רק אפליקציות עם כתובת ציבורית. פרטיות לא נשלחות.</p>'
+ +'<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#128c4b;color:#fff;padding:16px" target="_blank" rel="noreferrer" href="https://wa.me/?text='+encodeURIComponent(share)+'">שתף בוואטסאפ</a>'
+ +'<button class="btn" style="width:100%;margin-top:8px" onclick="copyText('+JSON.stringify(share).replace(/"/g,"&quot;")+')">העתק רשימה להדבקה</button>'
+ +'<h3 style="margin-top:28px">גיבוי</h3><p class="dim">הנתונים נשמרים במכשיר בלבד, אז הגיבוי חשוב לפני מחיקת נתוני דפדפן.</p>'
+ +'<button class="btn btn-accent" style="width:100%;padding:16px" onclick="doExport()">צור גיבוי של הספרייה</button><div id="exp"></div>'
+ +'<h3 style="margin-top:28px">שחזור מגיבוי</h3><p class="dim">הדבק כאן טקסט גיבוי. מיזוג מוסיף בלי כפילות ולא מוחק כלום.</p>'
+ +'<textarea id="imp" rows="6" dir="ltr" style="text-align:left" placeholder="הדבק כאן את טקסט הגיבוי…"></textarea>'
+ +'<div class="row" style="margin-top:8px"><button class="btn btn-green" onclick="doImport(\'merge\')">שחזר במיזוג, בלי כפילות</button><button class="btn" style="color:var(--red)" onclick="askReplace()">החלף הכול מהגיבוי</button></div><div id="rep"></div>'}
+function doExport(){const payload={app:"ספריית האפליקציות של אבי",version:LIB_VERSION,exportedAt:new Date().toISOString(),apps:liveApps(),prefs:state.prefs};const json=JSON.stringify(payload,null,2);
+ document.getElementById("exp").innerHTML='<textarea id="expText" rows="8" dir="ltr" style="text-align:left;margin-top:12px" readonly>'+esc(json)+'</textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="copyText(document.getElementById(\'expText\').value,\'הגיבוי\')">העתק גיבוי</button><button class="btn" onclick="downloadBackup()">הורד קובץ</button></div>'}
+function downloadBackup(){const blob=new Blob([document.getElementById("expText").value],{type:"application/json"});const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="avi-apps-library-backup-"+LIB_VERSION+".json";a.click();URL.revokeObjectURL(u)}
+function askReplace(){document.getElementById("rep").innerHTML='<div class="card" style="border:2px solid var(--red);margin-top:12px"><b>להחליף את כל הספרייה בתוכן הגיבוי? הכרטיסים הנוכחיים יימחקו מהספרייה במכשיר הזה.</b><div class="row" style="margin-top:12px"><button class="btn btn-red" onclick="doImport(\'replace\')">כן, החלף הכול</button><button class="btn" onclick="document.getElementById(\'rep\').innerHTML=\'\'">לא, בטל</button></div></div>'}
+function doImport(mode){let parsed;try{parsed=JSON.parse(document.getElementById("imp").value)}catch(e){say("הגיבוי לא קריא. הדבק את הטקסט המלא מהייצוא.");return}
+ if(!parsed||!Array.isArray(parsed.apps)||parsed.apps.some(a=>!a||!a.name||!a.department)){say("הגיבוי לא במבנה של הספרייה. לא שונה כלום.");return}
+ if(mode==="replace")state.apps=[];
+ let added=0,skipped=0;parsed.apps.forEach(a=>{if(findDup(a.name,a.url||null)){skipped++;return}
+  const id=Math.max(0,...state.apps.map(x=>x.id))+1;
+  state.apps.push({id,key:a.key||"app-"+Date.now()+"-"+added,name:a.name,department:a.department,description:a.description||"",syllabus:a.syllabus||"",publicVersion:a.publicVersion||null,privateVersion:a.privateVersion||null,versionNote:a.versionNote||"",url:a.url||null,visibility:["public","private","pending"].includes(a.visibility)?a.visibility:"private",rating:a.rating??null,ratingReason:a.ratingReason||"",starred:!!a.starred,opens:a.opens||0,lastOpenedAt:a.lastOpenedAt||null,deletedAt:null});added++});
+ save();go("home");say("השחזור הסתיים: נוספו "+added+", דולגו כפילויות "+skipped+". המודל רוענן.")}
+function toggleStar(id){const a=state.apps.find(x=>x.id===id);if(a)a.starred=!a.starred;save();render()}
+function recordOpen(id){const a=state.apps.find(x=>x.id===id);if(a){a.opens++;a.lastOpenedAt=new Date().toISOString();save()}}
+function askDelete(id){const a=state.apps.find(x=>x.id===id);if(!a)return;
+ if(state.prefs.confirmDelete&&!confirm('להעביר את "'+a.name+'" לסל המחזור? אפשר לבטל ולשחזר.'))return;
+ a.deletedAt=new Date().toISOString();save();render();say("הועבר לסל המחזור. אפשר לבטל.",id)}
+function restoreApp(id){const a=state.apps.find(x=>x.id===id);if(a)a.deletedAt=null;save();render();say("שוחזר לספרייה.")}
+function askPurge(id){const a=state.apps.find(x=>x.id===id);if(!a)return;
+ if(!confirm('למחוק לצמיתות את "'+a.name+'" מהספרייה? אי אפשר לבטל.'))return;
+ state.apps=state.apps.filter(x=>x.id!==id);save();render();say("נמחק לצמיתות מסל המחזור.")}
+function editApp(id){const a=state.apps.find(x=>x.id===id);if(!a)return;const d=document.getElementById("editDlg");
+ const f=(label,key,ltr)=>'<label>'+label+'<input id="e_'+key+'" '+(ltr?'dir="ltr" style="text-align:left"':"")+' value="'+esc(a[key]||"")+'"></label>';
+ d.innerHTML='<h2>ערוך: '+esc(a.name)+'</h2><p class="dim">עדכון גרסה מרענן את כל המודל והסילבוס. נשמר במכשיר בלבד.</p><div class="grid">'
+ +f("שם","name")+'<label>מחלקה<select id="e_department">'+[...new Set([a.department,...DEPTS])].map(x=>'<option '+(x===a.department?"selected":"")+'>'+x+'</option>').join("")+'</select></label>'
+ +f("גרסה ציבורית","publicVersion",1)+f("גרסה פרטית","privateVersion",1)+f("הערת גרסה, תאריך ושעה","versionNote")+f("כתובת ציבורית","url",1)
+ +'<label>מצב<select id="e_visibility"><option value="public" '+(a.visibility==="public"?"selected":"")+'>ציבורי</option><option value="private" '+(a.visibility==="private"?"selected":"")+'>פרטי בלבד</option><option value="pending" '+(a.visibility==="pending"?"selected":"")+'>ממתין לאישור פרסום</option></select></label>'
+ +f("תיאור","description")+f("שורת סילבוס","syllabus")
+ +'<button class="btn btn-accent" style="padding:16px" onclick="saveEdit('+id+')">שמור ורענן מודל</button><button class="btn" onclick="document.getElementById(\'editDlg\').close()">בטל, בלי לשמור</button></div>';
+ d.showModal()}
+function saveEdit(id){const a=state.apps.find(x=>x.id===id);const g=k=>document.getElementById("e_"+k).value.trim();
+ const name=g("name");if(!name){say("כתוב שם קודם.");return}
+ const dup=findDup(name,g("url")||null,id);if(dup){say("כבר קיים בספרייה: "+dup.name+". לא נשמר כדי לא ליצור כפילות.");return}
+ Object.assign(a,{name,department:g("department"),description:g("description"),syllabus:g("syllabus"),url:g("url")||null,visibility:g("visibility"),publicVersion:g("publicVersion")||null,privateVersion:g("privateVersion")||null,versionNote:g("versionNote")});
+ save();document.getElementById("editDlg").close();render();say("עודכן: "+name+". המודל רוענן: "+summary())}
+function render(){renderNav();const el=document.getElementById("view");
+ if(view==="home")renderHome(el);else if(view==="syllabus")renderSyllabus(el);else if(view==="add")renderAdd(el);
+ else if(view==="prefs")renderPrefs(el);else if(view==="trash")renderTrash(el);else renderBackup(el)}
+applyPrefs();save();render();
+</script>
+</body>
+</html>
