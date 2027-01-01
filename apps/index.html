@@ -76,6 +76,7 @@ state=load();
 let saveOk=true;
 function save(){try{const s=JSON.stringify(state);localStorage.setItem(LS,s);saveOk=localStorage.getItem(LS)===s}catch(e){saveOk=false}if(!saveOk)say("אזהרה: השמירה במכשיר לא אומתה. צור גיבוי במסך גיבוי.");applyPrefs()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escJs(s){return String(s??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\n/g,"\\n").replace(/\r/g,"\\r").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function say(m,undoId){const n=document.getElementById("notice");n.style.display="block";n.innerHTML="<b>"+esc(m)+"</b> "+(undoId?'<button class="btn btn-accent" onclick="restoreApp('+undoId+')">בטל</button>':"")+' <button class="btn" onclick="document.getElementById(\'notice\').style.display=\'none\'">סגור</button>';window.scrollTo({top:0,behavior:"smooth"})}
 function applyPrefs(){document.documentElement.dataset.theme=state.prefs.theme;document.body.style.fontSize=state.prefs.fontScale==="xlarge"?"20px":state.prefs.fontScale==="large"?"18px":"16px"}
 function tick(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}
@@ -97,7 +98,7 @@ function card(a){const c=COLORS[a.department]||"var(--accent)";return '<article 
 +(a.versionNote?'<p class="dim small">'+esc(a.versionNote)+'</p>':"")
 +(a.description?'<p>'+esc(a.description)+'</p>':"")
 +(a.syllabus?'<p class="dim small">סילבוס: '+esc(a.syllabus)+'</p>':"")
-+(a.url?'<div class="card" style="background:var(--surface2)"><p class="url small">'+esc(a.url)+'</p><div class="row"><a class="btn btn-accent" style="text-decoration:none" target="_blank" rel="noreferrer" href="'+esc(a.url)+'" onclick="recordOpen('+a.id+')">פתח</a><button class="btn" onclick="copyText(\''+esc(a.url)+'\',\''+esc(a.name)+'\')">העתק כתובת</button></div></div>'
++(a.url?'<div class="card" style="background:var(--surface2)"><p class="url small">'+esc(a.url)+'</p><div class="row"><a class="btn btn-accent" style="text-decoration:none" target="_blank" rel="noreferrer" href="'+esc(a.url)+'" onclick="recordOpen('+a.id+')">פתח</a><button class="btn" onclick="copyText(\''+escJs(a.url)+'\',\''+escJs(a.name)+'\')">העתק כתובת</button></div></div>'
 :'<p class="card" style="background:var(--surface2)"><b>אין כתובת ציבורית. '+visLabel(a.visibility)+'.</b></p>')
 +'<div class="row" style="margin-top:12px"><button class="btn" onclick="whyId=whyId==='+a.id+'?null:'+a.id+';render()">למה הוצע לי</button><button class="btn" onclick="editApp('+a.id+')">ערוך גרסה</button><button class="btn" style="color:var(--red)" onclick="askDelete('+a.id+')">מחק</button></div>'
 +(whyId===a.id?'<p class="card" style="background:var(--surface2);margin-top:12px">'+esc(why(a))+'</p>':"")
@@ -116,7 +117,7 @@ function renderHome(el){
  const suggested=[...liveApps()].sort((a,b)=>(b.opens*2+(b.starred?5:0)+(b.rating||0))-(a.opens*2+(a.starred?5:0)+(a.rating||0))).slice(0,3);
  let h='<label style="margin-top:16px">חיפוש בעברית<input id="q" value="'+esc(query)+'" placeholder="חפש אפליקציה, למשל: מטבח, פילוסופיה, גרסה…" oninput="query=this.value;renderHomeKeep()"></label>';
  h+='<div class="row" style="margin-top:12px">'+["הכול",...DEPTS].map(d=>'<button class="chip" style="'+(deptFilter===d?"background:"+(COLORS[d]||"var(--accent)")+";color:#fff":"")+'" onclick="deptFilter=\''+d+'\';render()">'+d+'</button>').join("")+'</div>';
- if(!query&&deptFilter==="הכול"&&suggested.length){h+='<h2>מוצע לך עכשיו</h2><p class="dim small">המוח הלומד מציע לפי כוכבים ופתיחות במכשיר הזה. לחץ "למה הוצע לי" בכל כרטיס.</p><div class="row">'+suggested.map(a=>'<button class="chip" onclick="query=\''+esc(a.name)+'\';render()">'+(a.starred?"★ ":"")+esc(a.name)+'</button>').join("")+'</div>'}
+ if(!query&&deptFilter==="הכול"&&suggested.length){h+='<h2>מוצע לך עכשיו</h2><p class="dim small">המוח הלומד מציע לפי כוכבים ופתיחות במכשיר הזה. לחץ "למה הוצע לי" בכל כרטיס.</p><div class="row">'+suggested.map(a=>'<button class="chip" onclick="query=\''+escJs(a.name)+'\';render()">'+(a.starred?"★ ":"")+esc(a.name)+'</button>').join("")+'</div>'}
  if(!list.length)h+='<p style="text-align:center;padding:32px 0">'+(liveApps().length?"לא נמצא כלום לחיפוש הזה. נסה חלק ממילה.":"הספרייה עדיין ריקה. הוסף אפליקציה ראשונה בכפתור הוסף.")+'</p>';
  const order=[...DEPTS,...list.map(a=>a.department).filter(d=>!DEPTS.includes(d))];
  [...new Set(order)].forEach(dept=>{const items=list.filter(a=>a.department===dept);if(!items.length)return;
@@ -132,7 +133,7 @@ function renderHome(el){
 function renderHomeKeep(){const pos=document.getElementById("q");const v=pos?pos.selectionStart:null;render();const q=document.getElementById("q");if(q){q.focus();try{q.setSelectionRange(v,v)}catch(e){}}}
 function renderSyllabus(el){let h='<h2>סילבוס הספרייה</h2><p class="dim">כל האפליקציות לפי מחלקה, מה יש בכל אחת ובאיזו גרסה. לחץ שם כדי לראות את הכרטיס.</p>';
  [...new Set([...DEPTS,...liveApps().map(a=>a.department)])].forEach(dept=>{const items=liveApps().filter(a=>a.department===dept);if(!items.length)return;
- h+='<h3>'+esc(dept)+' ('+items.length+')</h3><div class="grid">'+items.map((a,i)=>'<button class="card" style="text-align:right;color:var(--text)" onclick="query=\''+esc(a.name)+'\';deptFilter=\'הכול\';go(\'home\')"><b>'+(i+1)+'. '+esc(a.name)+'</b> <span class="dim">· '+visLabel(a.visibility)+(a.publicVersion?" · ציבורי "+esc(a.publicVersion):"")+(a.privateVersion?" · פרטי "+esc(a.privateVersion):"")+'</span>'+(a.syllabus?'<span class="dim small" style="display:block;margin-top:4px">'+esc(a.syllabus)+'</span>':"")+'</button>').join("")+'</div>'});
+ h+='<h3>'+esc(dept)+' ('+items.length+')</h3><div class="grid">'+items.map((a,i)=>'<button class="card" style="text-align:right;color:var(--text)" onclick="query=\''+escJs(a.name)+'\';deptFilter=\'הכול\';go(\'home\')"><b>'+(i+1)+'. '+esc(a.name)+'</b> <span class="dim">· '+visLabel(a.visibility)+(a.publicVersion?" · ציבורי "+esc(a.publicVersion):"")+(a.privateVersion?" · פרטי "+esc(a.privateVersion):"")+'</span>'+(a.syllabus?'<span class="dim small" style="display:block;margin-top:4px">'+esc(a.syllabus)+'</span>':"")+'</button>').join("")+'</div>'});
  el.innerHTML=h}
 function normUrl(u){try{const x=new URL(u.trim());["si","utm_source","utm_medium","utm_campaign"].forEach(p=>x.searchParams.delete(p));return(x.origin+x.pathname.replace(/\/+$/,"")+x.search).toLowerCase()}catch(e){return u.trim().toLowerCase().replace(/\/+$/,"")}}
 function findDup(name,url,excludeId){const n=name.trim().replace(/\s+/g," ").toLowerCase();const nu=url?normUrl(url):null;return liveApps().find(a=>a.id!==excludeId&&(a.name.trim().replace(/\s+/g," ").toLowerCase()===n||(nu&&a.url&&normUrl(a.url)===nu)))||null}
@@ -168,7 +169,7 @@ function renderTrash(el){const trash=state.apps.filter(a=>a.deletedAt);el.innerH
 function renderBackup(el){const share="האפליקציות של אבי:\n\n"+liveApps().filter(a=>a.url).map(a=>a.name+(a.publicVersion?" "+a.publicVersion:"")+"\n"+a.url).join("\n\n");
  el.innerHTML='<h2>גיבוי, שחזור ושיתוף</h2><h3>שיתוף בוואטסאפ</h3><p class="dim">רק אפליקציות עם כתובת ציבורית. פרטיות לא נשלחות.</p>'
  +'<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#128c4b;color:#fff;padding:16px" target="_blank" rel="noreferrer" href="https://wa.me/?text='+encodeURIComponent(share)+'">שתף בוואטסאפ</a>'
- +'<button class="btn" style="width:100%;margin-top:8px" onclick="copyText('+JSON.stringify(share).replace(/"/g,"&quot;")+')">העתק רשימה להדבקה</button>'
+ +'<button class="btn" style="width:100%;margin-top:8px" onclick="copyText(\''+escJs(share)+'\',\'רשימת האפליקציות\')">העתק רשימה להדבקה</button>'
  +'<h3 style="margin-top:28px">גיבוי</h3><p class="dim">הנתונים נשמרים במכשיר בלבד, אז הגיבוי חשוב לפני מחיקת נתוני דפדפן.</p>'
  +'<button class="btn btn-accent" style="width:100%;padding:16px" onclick="doExport()">צור גיבוי של הספרייה</button><div id="exp"></div>'
  +'<h3 style="margin-top:28px">שחזור מגיבוי</h3><p class="dim">הדבק כאן טקסט גיבוי. מיזוג מוסיף בלי כפילות ולא מוחק כלום.</p>'
